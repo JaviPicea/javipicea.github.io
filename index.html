@@ -118,6 +118,7 @@ img{display:block;max-width:100%}
 .cab-seccion p{margin:10px 0 0;max-width:52ch;color:#3c3240}
 .nota-pie{margin:56px 0 0;padding-top:14px;border-top:1px solid #cfc4b6;max-width:78ch;font-size:14.5px;line-height:1.55;font-style:italic;color:#5a4e60}
 .llamada{color:var(--bermellon);font-size:.9em;margin-left:2px}
+.nota-grupo{margin:14px 0 0;padding-top:0;border-top:0;font-size:13.5px}
 .nota-pie strong{font-weight:600;font-size:1.18em;color:var(--tinta)}
 .nota-pie sup{font-style:normal;color:var(--bermellon);font-size:1.1em;margin-right:4px;vertical-align:-.1em}
 @media (max-width:600px){.cab-seccion>div{display:contents}.cab-seccion h2{align-self:start}.cab-seccion p{grid-column:1/-1}}
@@ -406,7 +407,8 @@ const ILUS=[
  {t:"Güegüex y Esquirín",piezas:[["caballos-geometricos",1,"Güegüex"],["caballos-geometricos",2,"Esquirín"]]},
  {t:"Logos",piezas:[["logos",2,"Brujas Migrantes"],["logos",1,"Mi"]]},
  {t:"JK Martinez Enterprise",cls:"ancho",piezas:[["jk-martinez",1,"JK Martinez: propuestas de logotipo"],["jk-martinez",2,"JK Martinez: logotipo final"],["jk-martinez",3,"JK Martinez: tarjeta, frente"],["jk-martinez",4,"JK Martinez: tarjeta, dorso"],["jk-martinez",5,"JK Martinez: formas y paleta"]]},
- {t:"Marcapáginas",cls:"ancho",piezas:[["marcapaginas",1,"Marcapáginas 80 Mundos, frente"],["marcapaginas",2,"Marcapáginas 80 Mundos, dorso"],["marcapaginas",3,"Marcapáginas Pynchon & Co., frente"],["marcapaginas",4,"Marcapáginas Pynchon & Co., dorso"]]},
+ {t:"Marcapáginas",cls:"ancho",piezas:[["marcapaginas",1,"Marcapáginas 80 Mundos, frente"],["marcapaginas",2,"Marcapáginas 80 Mundos, dorso"],["marcapaginas",3,"Marcapáginas Pynchon & Co., frente"],["marcapaginas",4,"Marcapáginas Pynchon & Co., dorso"]],
+   nota:"<strong>Los marcapáginas son interactivos.</strong> Su código QR lleva a la carta del establecimiento: en 80 Mundos, a la carta de vinos; en Pynchon & Co., a la carta de la casa. Un objeto de papel que acompaña la lectura y, de paso, abre la puerta a los servicios del lugar."},
  {slug:"bocetos-de-personajes-y-comic",t:"Bocetos de personajes y cómic",n:3,cls:"ancho"}
 ];
 const dos=n=>String(n).padStart(2,"0");
@@ -467,6 +469,7 @@ ILUS.forEach(g=>{
     if(g.proceso&&k===1)html+='<span class="flecha">boceto → final</span>';
   });
   html+=`</div><figcaption><b>${g.t}</b><span>${g.proceso?'Proceso':g.n>1?g.n+' piezas':'1 pieza'}</span></figcaption>`;
+  if(g.nota)html+=`<p class="nota-pie nota-grupo"><sup>*</sup>${g.nota}</p>`;
   f.innerHTML=html;mesa.appendChild(f);
 });
 mesa.addEventListener("click",e=>{const im=e.target.closest("button")?.querySelector("img");if(!im)return;visorImg.src=im.src;visorImg.alt=im.alt;visor.classList.add("abierto")});
