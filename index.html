@@ -272,21 +272,18 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .bio .rol{margin:8px 0 22px;font-style:italic;font-size:19px;color:#3c3240}
 .bio p{margin:0 0 14px;line-height:1.6;max-width:62ch}
 .metodo{margin-top:56px;border-top:1.5px solid var(--tinta);padding-top:18px}
-.metodo h4,.cifras{font-family:var(--display);font-weight:300}
+.metodo h4{font-family:var(--display);font-weight:300}
 .metodo h4{margin:0 0 18px;text-transform:uppercase;letter-spacing:.28em;font-size:13px}
 .metodo ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .metodo li{line-height:1.5}
 .metodo li i{display:block;font-style:normal;font-family:var(--display);font-weight:200;font-size:44px;line-height:1;color:var(--bermellon);margin-bottom:8px}
 .metodo li b{font-weight:600}
-.cifras{list-style:none;margin:48px 0 0;padding:22px 0 0;border-top:1px solid #cfc4b6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.cifras li{display:flex;align-items:center;gap:16px}
-.cifras b{font-weight:200;font-size:64px;line-height:1;color:var(--tinta);min-width:1ch}
-.cifras .trazo svg{width:60px;height:40px;fill:none;stroke:var(--bermellon);stroke-width:1.6;stroke-linecap:round}
-.cifras span{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;line-height:1.5;color:#3c3240}
+.lema-trazo{margin:48px 0 0;padding-top:26px;border-top:1px solid #cfc4b6;display:flex;align-items:center;gap:28px}
+.lema-trazo svg{flex:none;width:96px;height:64px;fill:none;stroke:var(--bermellon);stroke-width:1.6;stroke-linecap:round;overflow:visible}
+.lema-trazo span{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.24em;font-size:14px;line-height:1.7;color:#3c3240}
 .llamada-accion{display:inline-block;margin-top:44px;padding:14px 26px;border:1.5px solid var(--tinta);font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.28em;font-size:14px;color:var(--tinta);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
 .llamada-accion:hover,.llamada-accion:focus-visible{background:var(--bermellon);border-color:var(--bermellon);color:#fff;outline:none}
-@media (max-width:760px){.perfil{grid-template-columns:1fr}.retrato{position:static;max-width:340px}.metodo ol,.cifras{grid-template-columns:1fr;gap:18px}.cifras b{font-size:52px}}
-</style>
+@media (max-width:760px){.perfil{grid-template-columns:1fr}.retrato{position:static;max-width:340px}.metodo ol,</style>
 </head>
 <body>
 
@@ -424,7 +421,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
         <p>Mi trabajo combina estrategia de comunicación y sensibilidad visual. Cada publicación está pensada para leerse con comodidad página a página, con ilustraciones propias y enlaces interactivos que amplían la información y conectan directamente con las personas y entidades protagonistas.</p>
         <p>Del boceto a mano a la pieza terminada, busco que cada proyecto tenga una identidad propia. También diseño identidades gráficas, cartas y señalética para proyectos que necesitan mostrarse con claridad.</p>
         <p>Actualmente soy coordinador de comunicación en la Asociación Centroamericana para la Democracia y el Desarrollo (ACDD), donde trabajo en la línea gráfica, la maquetación de publicaciones y la difusión de programas culturales e institucionales.</p>
-        <p>En este portafolio se reúnen once publicaciones maquetadas e ilustradas, entre ellas la Serie Defensoras, dedicada a mujeres que defienden la igualdad, la diversidad, la tierra y el agua desde sus territorios.</p>
+        <p>En este portafolio reúno una parte de mis publicaciones maquetadas e ilustradas, entre ellas la Serie Defensoras, dedicada a mujeres que defienden la igualdad, la diversidad, la tierra y el agua desde sus territorios.</p>
       </div>
     </div>
     <div class="metodo">
@@ -435,11 +432,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
         <li><i>03</i><b>Maqueto</b> y dejo la publicación lista para compartir.</li>
       </ol>
     </div>
-    <ul class="cifras">
-      <li><b>11</b><span>publicaciones maquetadas e ilustradas</span></li>
-      <li><b>4</b><span>números de la Serie Defensoras</span></li>
-      <li><b class="trazo" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M3 34C12 30 16 8 27 9s5 23 15 21 10-19 15-22"/></svg></b><span>del boceto a mano al archivo listo para publicar</span></li>
-    </ul>
+    <p class="lema-trazo"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M3 34C12 30 16 8 27 9s5 23 15 21 10-19 15-22"/></svg><span>Del boceto a mano<br>a la pieza terminada</span></p>
     <a class="llamada-accion" href="mailto:javiergonzalez.jar@gmail.com">Cuéntame tu proyecto</a>
     <a class="pasar" href="#servicios"><span>Página siguiente</span>Servicios <b>06</b></a>
   </section>
