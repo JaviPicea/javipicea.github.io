@@ -76,7 +76,7 @@ img{display:block;max-width:100%}
 .dentro a{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(34px,5.6vw,76px);line-height:1.08;text-decoration:none;text-shadow:0 2px 30px rgba(0,0,0,.6)}
 .dentro a i{font-style:normal;font-family:var(--mono);font-weight:400;font-size:14px;vertical-align:super;color:#ffd3bf;margin-left:6px}
 .dentro a{color:#fff;transition:color .3s}
-.dentro a:nth-of-type(1):hover,.dentro a:nth-of-type(1):focus-visible{color:#ff3b30}.dentro a:nth-of-type(2):hover,.dentro a:nth-of-type(2):focus-visible{color:#ff9e80}.dentro a:nth-of-type(3):hover,.dentro a:nth-of-type(3):focus-visible{color:#ffd23f}.dentro a:nth-of-type(4):hover,.dentro a:nth-of-type(4):focus-visible{color:#5fd068}.dentro a:nth-of-type(5):hover,.dentro a:nth-of-type(5):focus-visible{color:#3fa9ff}
+.dentro a:nth-of-type(1):hover,.dentro a:nth-of-type(1):focus-visible{color:#ff3b30}.dentro a:nth-of-type(2):hover,.dentro a:nth-of-type(2):focus-visible{color:#ff9e80}.dentro a:nth-of-type(3):hover,.dentro a:nth-of-type(3):focus-visible{color:#ffd23f}.dentro a:nth-of-type(4):hover,.dentro a:nth-of-type(4):focus-visible{color:#5fd068}.dentro a:nth-of-type(5):hover,.dentro a:nth-of-type(5):focus-visible{color:#3fa9ff}.dentro a:nth-of-type(6):hover,.dentro a:nth-of-type(6):focus-visible{color:#a46bff}
 .dentro a i{color:currentColor;opacity:.8;letter-spacing:0}
 .volver{margin-top:18px;color:#fff;border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.35)}
 .tapa-portada{position:absolute;inset:0;background:#000;color:#fff;
@@ -256,6 +256,31 @@ body.leyendo .portada{display:none}
 .pasar b{font-weight:300;color:var(--bermellon);letter-spacing:.08em}
 .pasar:hover,.pasar:focus-visible{color:var(--bermellon);outline:none}
 html,body{overflow-x:clip}
+
+/* Sobre mí */
+.perfil{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.retrato{margin:0;position:sticky;top:24px}
+.retrato img{display:block;width:100%;height:auto;box-shadow:0 18px 40px -18px rgba(30,20,35,.45)}
+.retrato figcaption{margin-top:10px;font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.28em;font-size:12px;color:var(--gris)}
+.bio h3{margin:0;font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(22px,2.4vw,32px);line-height:1.15}
+.bio h3 span{color:var(--bermellon);white-space:nowrap}
+.bio .rol{margin:8px 0 22px;font-style:italic;font-size:19px;color:#3c3240}
+.bio p{margin:0 0 14px;line-height:1.6;max-width:62ch}
+.metodo{margin-top:56px;border-top:1.5px solid var(--tinta);padding-top:18px}
+.metodo h4,.cifras{font-family:var(--display);font-weight:300}
+.metodo h4{margin:0 0 18px;text-transform:uppercase;letter-spacing:.28em;font-size:13px}
+.metodo ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.metodo li{line-height:1.5}
+.metodo li i{display:block;font-style:normal;font-family:var(--display);font-weight:200;font-size:44px;line-height:1;color:var(--bermellon);margin-bottom:8px}
+.metodo li b{font-weight:600}
+.cifras{list-style:none;margin:48px 0 0;padding:22px 0 0;border-top:1px solid #cfc4b6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cifras li{display:flex;align-items:center;gap:16px}
+.cifras b{font-weight:200;font-size:64px;line-height:1;color:var(--tinta);min-width:1ch}
+.cifras .trazo svg{width:60px;height:40px;fill:none;stroke:var(--bermellon);stroke-width:1.6;stroke-linecap:round}
+.cifras span{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;line-height:1.5;color:#3c3240}
+.llamada-accion{display:inline-block;margin-top:44px;padding:14px 26px;border:1.5px solid var(--tinta);font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.28em;font-size:14px;color:var(--tinta);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.llamada-accion:hover,.llamada-accion:focus-visible{background:var(--bermellon);border-color:var(--bermellon);color:#fff;outline:none}
+@media (max-width:760px){.perfil{grid-template-columns:1fr}.retrato{position:static;max-width:340px}.metodo ol,.cifras{grid-template-columns:1fr;gap:18px}.cifras b{font-size:52px}}
 </style>
 </head>
 <body>
@@ -267,8 +292,9 @@ html,body{overflow-x:clip}
       <a href="#revistas">Revistas <i>02</i></a>
       <a href="#cartas">Cartas y señalética <i>03</i></a>
       <a href="#ilustracion">Ilustración <i>04</i></a>
-      <a href="#servicios">Servicios <i>05</i></a>
-      <a href="#colofon">Colofón <i>06</i></a>
+      <a href="#sobre-mi">Sobre mí <i>05</i></a>
+      <a href="#servicios">Servicios <i>06</i></a>
+      <a href="#colofon">Colofón <i>07</i></a>
       <button class="btn volver" id="volver" type="button">↺ Volver a la portada</button>
     </nav>
   </div>
@@ -379,29 +405,71 @@ html,body{overflow-x:clip}
       </div>
     </div>
     <div class="mesa" id="mesa"></div>
-    <a class="pasar" href="#servicios"><span>Página siguiente</span>Servicios <b>05</b></a>
+    <a class="pasar" href="#sobre-mi"><span>Página siguiente</span>Sobre mí <b>05</b></a>
   </section>
+  <section class="seccion pliego" id="sobre-mi">
+    <div class="franja">
+      <a class="a-menu" href="#menu">‹ Menú</a><i class="raya"></i>
+      <svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><path d="M-1 20H23M49 20H73"/><circle cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg>
+      <i class="raya"></i><span>Sobre mí <b>05</b></span>
+    </div>
+    <div class="cab-seccion">
+      <div class="folio">05</div>
+      <div>
+        <h2>Sobre mí</h2>
+        <p>Alicante, España</p>
+      </div>
+    </div>
+    <div class="perfil">
+      <figure class="retrato"><img src="ilustraciones/retratos-ilustrados/01.jpg" alt="Autorretrato ilustrado de Javi Picea" width="1281" height="1600" loading="lazy"><figcaption>Autorretrato</figcaption></figure>
+      <div class="bio">
+        <h3>Javier González <span>— Javi Picea</span></h3>
+        <p class="rol">Diseñador gráfico y de comunicación visual.</p>
+        <p><strong>Me especializo en diseño editorial, maquetación e ilustración de revistas electrónicas</strong>, así como en memorias, dossiers y publicaciones digitales para asociaciones, colectivos y proyectos culturales e institucionales.</p>
+        <p>Mi trabajo combina estrategia de comunicación y sensibilidad visual. Cada publicación está pensada para leerse con comodidad página a página, con ilustraciones propias y enlaces interactivos que amplían la información y conectan directamente con las personas y entidades protagonistas.</p>
+        <p>Del boceto a mano a la pieza terminada, busco que cada proyecto tenga una identidad clara, ordenada y con personalidad propia. También diseño identidades gráficas, cartas y señalética para proyectos que necesitan mostrarse con claridad.</p>
+        <p>Actualmente soy coordinador de comunicación en la Asociación Centroamericana para la Democracia y el Desarrollo (ACDD), donde trabajo en la línea gráfica, la maquetación de publicaciones y la difusión de programas culturales e institucionales.</p>
+        <p>En este portafolio se reúnen once publicaciones maquetadas e ilustradas, entre ellas la Serie Defensoras, dedicada a mujeres que defienden la igualdad, la diversidad, la tierra y el agua desde sus territorios.</p>
+      </div>
+    </div>
+    <div class="metodo">
+      <h4>Así trabajo</h4>
+      <ol>
+        <li><i>01</i><b>Escucho</b> qué quieres contar y a quién va dirigido.</li>
+        <li><i>02</i><b>Boceto</b> e ilustro a mano la idea.</li>
+        <li><i>03</i><b>Maqueto</b> y dejo la publicación lista para compartir.</li>
+      </ol>
+    </div>
+    <ul class="cifras">
+      <li><b>11</b><span>publicaciones maquetadas e ilustradas</span></li>
+      <li><b>4</b><span>números de la Serie Defensoras</span></li>
+      <li><b class="trazo" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M3 34C12 30 16 8 27 9s5 23 15 21 10-19 15-22"/></svg></b><span>del boceto a mano al archivo listo para publicar</span></li>
+    </ul>
+    <a class="llamada-accion" href="mailto:javiergonzalez.jar@gmail.com">Cuéntame tu proyecto</a>
+    <a class="pasar" href="#servicios"><span>Página siguiente</span>Servicios <b>06</b></a>
+  </section>
+
   <section class="seccion pliego" id="servicios">
     <div class="franja">
       <a class="a-menu" href="#menu">‹ Menú</a><i class="raya"></i>
       <svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><path d="M-1 20H23M49 20H73"/><circle cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg>
-      <i class="raya"></i><span>Servicios <b>05</b></span>
+      <i class="raya"></i><span>Servicios <b>06</b></span>
     </div>
     <div class="cab-seccion">
-      <div class="folio">05</div>
+      <div class="folio">06</div>
       <div>
         <h2>Servicios</h2>
         <p>Lo que puedo hacer por tu proyecto, de la primera idea al archivo listo para publicar.</p>
       </div>
     </div>
     <ol class="servicios">
-      <li><span class="sn">5.1</span><h3>Maquetación e ilustración de revistas electrónicas</h3><p>Revistas, guías y memorias pensadas para leerse en pantalla, con ilustraciones propias y una lectura cómoda página a página.</p><a href="#revistas" class="ver">Ver revistas</a></li>
-      <li><span class="sn">5.2</span><h3>Ilustración vectorial</h3><p>Personajes, retratos y escenas en vector, desde el boceto a mano hasta la pieza final lista para imprimir o publicar.</p><a href="#ilustracion" class="ver">Ver ilustraciones</a></li>
-      <li><span class="sn">5.3</span><h3>Diseño de identidad gráfica</h3><p>Logotipos y marcas para proyectos, colectivos y asociaciones, con sus colores y su manera de mostrarse.</p><a href="#ilustracion" class="ver">Ver logos</a></li>
-      <li class="pronto"><span class="sn">5.4</span><h3>Páginas web</h3><p>Sitios sencillos y cuidados para mostrar tu trabajo. Esta web es mi primer ejemplo.</p><span class="etiqueta">En formación</span></li>
-      <li class="pronto"><span class="sn">5.5</span><h3>Desarrollo de aplicaciones</h3><p>Herramientas digitales a medida.</p><span class="etiqueta">Próximamente</span></li>
+      <li><span class="sn">6.1</span><h3>Maquetación e ilustración de revistas electrónicas</h3><p>Revistas, guías y memorias pensadas para leerse en pantalla, con ilustraciones propias y una lectura cómoda página a página.</p><a href="#revistas" class="ver">Ver revistas</a></li>
+      <li><span class="sn">6.2</span><h3>Ilustración vectorial</h3><p>Personajes, retratos y escenas en vector, desde el boceto a mano hasta la pieza final lista para imprimir o publicar.</p><a href="#ilustracion" class="ver">Ver ilustraciones</a></li>
+      <li><span class="sn">6.3</span><h3>Diseño de identidad gráfica</h3><p>Logotipos y marcas para proyectos, colectivos y asociaciones, con sus colores y su manera de mostrarse.</p><a href="#ilustracion" class="ver">Ver logos</a></li>
+      <li class="pronto"><span class="sn">6.4</span><h3>Páginas web</h3><p>Sitios sencillos y cuidados para mostrar tu trabajo. Esta web es mi primer ejemplo.</p><span class="etiqueta">En formación</span></li>
+      <li class="pronto"><span class="sn">6.5</span><h3>Desarrollo de aplicaciones</h3><p>Herramientas digitales a medida.</p><span class="etiqueta">Próximamente</span></li>
     </ol>
-    <a class="pasar" href="#colofon"><span>Página siguiente</span>Colofón <b>06</b></a>
+    <a class="pasar" href="#colofon"><span>Página siguiente</span>Colofón <b>07</b></a>
   </section>
 </main>
 
@@ -410,7 +478,7 @@ html,body{overflow-x:clip}
     <div class="franja">
       <a class="a-menu" href="#menu">‹ Menú</a><i class="raya"></i>
       <svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><path d="M-1 20H23M49 20H73"/><circle cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg>
-      <i class="raya"></i><span>Colofón <b>06</b></span>
+      <i class="raya"></i><span>Colofón <b>07</b></span>
     </div>
     <h2>Colofón</h2>
     <dl>
@@ -625,7 +693,7 @@ document.addEventListener("keydown",e=>{
 });
 let t;addEventListener("resize",()=>{if(!lector.classList.contains("abierto"))return;clearTimeout(t);t=setTimeout(()=>{const i=flip?flip.getCurrentPageIndex():0;montar(actual);flip.on("init",()=>{flip.turnToPage(i);contar()})},250)});
 /* Páginas: solo se ve la sección elegida desde el menú */
-const PAGS=["revistas","cartas","ilustracion","servicios","colofon"];
+const PAGS=["revistas","cartas","ilustracion","sobre-mi","servicios","colofon"];
 function seccionDe(h){if(PAGS.includes(h))return h;const r=REVISTAS.find(x=>x.slug===h);return r?(r.sec==="locales"?"cartas":"revistas"):null}
 function ir(){
   const h=decodeURIComponent(location.hash.slice(1)),sec=seccionDe(h);
