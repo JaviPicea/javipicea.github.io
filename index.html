@@ -76,7 +76,7 @@ img{display:block;max-width:100%}
 .dentro a{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(34px,5.6vw,76px);line-height:1.08;text-decoration:none;text-shadow:0 2px 30px rgba(0,0,0,.6)}
 .dentro a i{font-style:normal;font-family:var(--mono);font-weight:400;font-size:14px;vertical-align:super;color:#ffd3bf;margin-left:6px}
 .dentro a{color:#fff;transition:color .3s}
-.dentro a:nth-of-type(1):hover,.dentro a:nth-of-type(1):focus-visible{color:#ff3b30}.dentro a:nth-of-type(2):hover,.dentro a:nth-of-type(2):focus-visible{color:#ff9e80}.dentro a:nth-of-type(3):hover,.dentro a:nth-of-type(3):focus-visible{color:#ffd23f}.dentro a:nth-of-type(4):hover,.dentro a:nth-of-type(4):focus-visible{color:#5fd068}
+.dentro a:nth-of-type(1):hover,.dentro a:nth-of-type(1):focus-visible{color:#ff3b30}.dentro a:nth-of-type(2):hover,.dentro a:nth-of-type(2):focus-visible{color:#ff9e80}.dentro a:nth-of-type(3):hover,.dentro a:nth-of-type(3):focus-visible{color:#ffd23f}.dentro a:nth-of-type(4):hover,.dentro a:nth-of-type(4):focus-visible{color:#5fd068}.dentro a:nth-of-type(5):hover,.dentro a:nth-of-type(5):focus-visible{color:#3fa9ff}
 .dentro a i{color:currentColor;opacity:.8;letter-spacing:0}
 .volver{margin-top:18px;color:#fff;border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.35)}
 .tapa-portada{position:absolute;inset:0;background:#000;color:#fff;
@@ -241,9 +241,10 @@ img{display:block;max-width:100%}
     <nav class="dentro" aria-label="Contenido">
       <span class="mono">Página siguiente</span>
       <a href="#revistas">Revistas <i>02</i></a>
-      <a href="#ilustracion">Ilustración <i>03</i></a>
-      <a href="#servicios">Servicios <i>04</i></a>
-      <a href="#colofon">Colofón <i>05</i></a>
+      <a href="#cartas">Cartas y señalética <i>03</i></a>
+      <a href="#ilustracion">Ilustración <i>04</i></a>
+      <a href="#servicios">Servicios <i>05</i></a>
+      <a href="#colofon">Colofón <i>06</i></a>
       <button class="btn volver" id="volver" type="button">↺ Volver a la portada</button>
     </nav>
   </div>
@@ -294,9 +295,10 @@ img{display:block;max-width:100%}
       <h2>Sumario</h2>
       <ol>
         <li><a href="#revistas">Revistas <span class="pag">p. 02</span></a></li>
-        <li><a href="#ilustracion">Ilustración <span class="pag">p. 03</span></a></li>
-        <li><a href="#servicios">Servicios <span class="pag">p. 04</span></a></li>
-        <li><a href="#colofon">Colofón y contacto <span class="pag">p. 05</span></a></li>
+        <li><a href="#cartas">Cartas y señalética <span class="pag">p. 03</span></a></li>
+        <li><a href="#ilustracion">Ilustración <span class="pag">p. 04</span></a></li>
+        <li><a href="#servicios">Servicios <span class="pag">p. 05</span></a></li>
+        <li><a href="#colofon">Colofón y contacto <span class="pag">p. 06</span></a></li>
       </ol>
     </nav>
   </div>
@@ -308,16 +310,27 @@ img{display:block;max-width:100%}
       <div class="folio">02</div>
       <div>
         <h2>Revistas</h2>
-        <p>Catorce publicaciones maquetadas e ilustradas: revistas, una memoria, dos cartas, una identidad gráfica y una propuesta de señalética. Abrí cualquiera y pasá las páginas como en papel.<sup class="llamada">*</sup></p>
+        <p>Once publicaciones maquetadas e ilustradas: revistas, una memoria y una identidad gráfica. Abrí cualquiera y pasá las páginas como en papel.<sup class="llamada">*</sup></p>
       </div>
     </div>
     <div class="estante" id="estante"></div>
     <p class="nota-pie"><sup>*</sup><strong>Las revistas digitales son interactivas.</strong> Sus páginas guardan enlaces que amplían lo que cuenta la narrativa: la historia de cada persona, el origen de un dato, la descripción de un elemento. También llevan directo al contacto, las redes y la web de las asociaciones, entidades y otros sitios que aparecen. Al pasar el ratón sobre la página, se marcan en naranja.</p>
   </section>
 
-  <section class="seccion pliego" id="ilustracion">
+  <section class="seccion pliego" id="cartas">
     <div class="cab-seccion">
       <div class="folio">03</div>
+      <div>
+        <h2>Cartas y señalética</h2>
+        <p>Diseño para leerse en la mesa y orientarse en el local: cartas de vinos y de cafetería, y una propuesta de señalética para una librería con café.</p>
+      </div>
+    </div>
+    <div class="estante" id="estante-locales"></div>
+  </section>
+
+  <section class="seccion pliego" id="ilustracion">
+    <div class="cab-seccion">
+      <div class="folio">04</div>
       <div>
         <h2>Ilustración</h2>
         <p>Del boceto a mano a la pieza terminada: personajes, logos, retratos y carteles.</p>
@@ -327,18 +340,18 @@ img{display:block;max-width:100%}
   </section>
   <section class="seccion pliego" id="servicios">
     <div class="cab-seccion">
-      <div class="folio">04</div>
+      <div class="folio">05</div>
       <div>
         <h2>Servicios</h2>
         <p>Lo que puedo hacer por tu proyecto, de la primera idea al archivo listo para publicar.</p>
       </div>
     </div>
     <ol class="servicios">
-      <li><span class="sn">4.1</span><h3>Maquetación e ilustración de revistas electrónicas</h3><p>Revistas, guías y memorias pensadas para leerse en pantalla, con ilustraciones propias y una lectura cómoda página a página.</p><a href="#revistas" class="ver">Ver revistas</a></li>
-      <li><span class="sn">4.2</span><h3>Ilustración vectorial</h3><p>Personajes, retratos y escenas en vector, desde el boceto a mano hasta la pieza final lista para imprimir o publicar.</p><a href="#ilustracion" class="ver">Ver ilustraciones</a></li>
-      <li><span class="sn">4.3</span><h3>Diseño de identidad gráfica</h3><p>Logotipos y marcas para proyectos, colectivos y asociaciones, con sus colores y su manera de mostrarse.</p><a href="#ilustracion" class="ver">Ver logos</a></li>
-      <li class="pronto"><span class="sn">4.4</span><h3>Páginas web</h3><p>Sitios sencillos y cuidados para mostrar tu trabajo. Esta web es mi primer ejemplo.</p><span class="etiqueta">En formación</span></li>
-      <li class="pronto"><span class="sn">4.5</span><h3>Desarrollo de aplicaciones</h3><p>Herramientas digitales a medida.</p><span class="etiqueta">Próximamente</span></li>
+      <li><span class="sn">5.1</span><h3>Maquetación e ilustración de revistas electrónicas</h3><p>Revistas, guías y memorias pensadas para leerse en pantalla, con ilustraciones propias y una lectura cómoda página a página.</p><a href="#revistas" class="ver">Ver revistas</a></li>
+      <li><span class="sn">5.2</span><h3>Ilustración vectorial</h3><p>Personajes, retratos y escenas en vector, desde el boceto a mano hasta la pieza final lista para imprimir o publicar.</p><a href="#ilustracion" class="ver">Ver ilustraciones</a></li>
+      <li><span class="sn">5.3</span><h3>Diseño de identidad gráfica</h3><p>Logotipos y marcas para proyectos, colectivos y asociaciones, con sus colores y su manera de mostrarse.</p><a href="#ilustracion" class="ver">Ver logos</a></li>
+      <li class="pronto"><span class="sn">5.4</span><h3>Páginas web</h3><p>Sitios sencillos y cuidados para mostrar tu trabajo. Esta web es mi primer ejemplo.</p><span class="etiqueta">En formación</span></li>
+      <li class="pronto"><span class="sn">5.5</span><h3>Desarrollo de aplicaciones</h3><p>Herramientas digitales a medida.</p><span class="etiqueta">Próximamente</span></li>
     </ol>
   </section>
 </main>
@@ -391,15 +404,16 @@ const REVISTAS=[
  {slug:"somos-red-primera-edicion",t:"Somos RED",s:"N.º 01",p:16,w:1061,h:1500},
  {slug:"somos-red-segunda-edicion",t:"Somos RED",s:"N.º 02",p:21,w:1417,h:1500},
  {slug:"memoria-aieti-2019",t:"Memoria AIETI",s:"2019",p:44,w:1061,h:1500},
- {slug:"carta-de-vinos-80-mundos",t:"80 Mundos",s:"Carta de vinos",p:9,w:1055,h:1500},
- {slug:"carta-pynchon-and-co",t:"Pynchon & Co.",s:"Carta de cafetería",p:10,w:750,h:1500},
+ {slug:"carta-de-vinos-80-mundos",sec:"locales",t:"80 Mundos",s:"Carta de vinos",p:9,w:1055,h:1500},
+ {slug:"carta-pynchon-and-co",sec:"locales",t:"Pynchon & Co.",s:"Carta de cafetería",p:10,w:750,h:1500},
  {slug:"identidad-acdd",t:"ACDD",s:"Identidad gráfica",p:15,w:1061,h:1500},
- {slug:"senaletica-pynchon",t:"Pynchon & Co.",s:"Propuesta de señalética",p:16,w:1500,h:1117}
+ {slug:"senaletica-pynchon",sec:"locales",t:"Pynchon & Co.",s:"Propuesta de señalética",p:16,w:1500,h:1117}
 ];
 const ILUS=[
  {slug:"dama-escribiendo-boceto-y-final",t:"Dama escribiendo",n:2,proceso:true},
  {slug:"nina-boceto-y-final",t:"Niña",n:2,proceso:true},
- {slug:"ciudad-boceto-y-final",t:"Ciudad",n:2,proceso:true},
+ {slug:"ciudad-boceto-y-final",t:"Ciudad",n:2,proceso:true,
+   nota:"<strong>Una ciudad cualquiera, en el futuro.</strong> Nació como un boceto a mano, en un rato de ocio e inspiración, y después lo digitalicé."},
  {slug:"logo-nicaragua-del-boceto-al-logo",t:"Logo",n:2,proceso:true},
  {slug:"mujeres-que-luchan",t:"Mujeres que luchan",n:5,cls:"ancho"},
  {slug:"retratos-ilustrados",t:"Retratos ilustrados",n:2},
@@ -446,17 +460,18 @@ const dos=n=>String(n).padStart(2,"0");
 })();
 
 /* Estante */
-const estante=document.getElementById("estante");
-REVISTAS.forEach((r,i)=>{
+const estante=document.getElementById("estante"),estantes={revistas:estante,locales:document.getElementById("estante-locales")},cuenta={};
+REVISTAS.forEach(r=>{
+  const sec=r.sec||"revistas",i=cuenta[sec]=(cuenta[sec]||0)+1;
   const g=Math.max(4,Math.round(r.p/2.6));            // grosor del lomo según páginas
   let hojas=[];for(let k=1;k<=g;k+=1)hojas.push(`${k}px ${k*.5}px 0 ${k%3?'#fbf8f2':'#ddd5c6'}`);
   const b=document.createElement("button");b.className="revista";b.type="button";
   b.style.setProperty("--grosor",g+"px");b.style.setProperty("--hojas",hojas.join(","));b.style.setProperty("--ar",`${r.w}/${r.h}`);
   b.setAttribute("aria-label",`Hojear ${r.t}, ${r.s}, ${r.p} páginas`);
   b.innerHTML=`<div class="libro"><div class="tapa"><img loading="lazy" src="revistas/${r.slug}/portada.jpg" alt="Portada de ${r.t}, ${r.s}" width="${r.w}" height="${r.h}"></div></div>
-   <div class="ficha"><span class="n">${dos(i+1)}</span><h3>${r.t} <i>· ${r.s}</i></h3><div class="datos"><span>${r.p} págs.</span><span class="hojear" aria-hidden="true"><svg viewBox="0 0 24 14" width="22" height="13"><path d="M1.5 7C4.5 2.6 8 1 12 1s7.5 1.6 10.5 6C19.5 11.4 16 13 12 13S4.5 11.4 1.5 7Z"/><circle cx="12" cy="7" r="3.1"/><circle class="pupila" cx="12" cy="7" r="1.1"/></svg></span></div></div>`;
-  b.addEventListener("click",()=>abrir(r,b));
-  estante.appendChild(b);
+   <div class="ficha"><span class="n">${dos(i)}</span><h3>${r.t} <i>· ${r.s}</i></h3><div class="datos"><span>${r.p} págs.</span><span class="hojear" aria-hidden="true"><svg viewBox="0 0 24 14" width="22" height="13"><path d="M1.5 7C4.5 2.6 8 1 12 1s7.5 1.6 10.5 6C19.5 11.4 16 13 12 13S4.5 11.4 1.5 7Z"/><circle cx="12" cy="7" r="3.1"/><circle class="pupila" cx="12" cy="7" r="1.1"/></svg></span></div></div>`;
+  b.dataset.slug=r.slug;b.addEventListener("click",()=>abrir(r,b));
+  estantes[sec].appendChild(b);
 });
 
 /* Mesa de ilustración */
@@ -550,7 +565,7 @@ document.addEventListener("keydown",e=>{
 let t;addEventListener("resize",()=>{if(!lector.classList.contains("abierto"))return;clearTimeout(t);t=setTimeout(()=>{const i=flip?flip.getCurrentPageIndex():0;montar(actual);flip.on("init",()=>{flip.turnToPage(i);contar()})},250)});
 /* enlace directo a una revista: …/#memoria-aieti-2019 */
 const h=location.hash.slice(1),dir=REVISTAS.find(r=>r.slug===h);
-if(dir)abrir(dir,estante.children[REVISTAS.indexOf(dir)]);
+if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
 
 /* Folios: el número mide justo desde el alto de las mayúsculas del título
    hasta la línea base del último renglón del texto */
