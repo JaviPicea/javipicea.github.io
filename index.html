@@ -107,9 +107,9 @@ img{display:block;max-width:100%}
 .portada.abierta .esquina{pointer-events:none}
 @media (max-width:700px){
   .letras{width:92vw;top:clamp(70px,20vh,200px)}
-  /* en el teléfono la esquina es más pequeña y el nombre sube por encima de ella */
-  .portada{--ew:clamp(120px,34vw,200px)}
-  .firma{bottom:calc(var(--ew)*.77 + 22px)}
+  /* en el teléfono el nombre se achica para caber entero a la izquierda de la esquina */
+  .nombre-svg{width:calc(100vw - var(--ew)*.95 - 34px)}
+  .firma p{font-size:11.5px;margin-top:9px}
 }
 @media (prefers-reduced-motion:reduce){.nombre-svg path{stroke:#fff!important}.trazos>*,.nombre-svg path{animation:none;stroke-dashoffset:0}.superficie{animation:none}.portada{transition:none;animation:none}}
 
