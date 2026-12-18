@@ -256,6 +256,7 @@ body.leyendo .portada{display:none}
 .pasar b{font-weight:300;color:var(--bermellon);letter-spacing:.08em}
 .pasar:hover,.pasar:focus-visible{color:var(--bermellon);outline:none}
 html,body{overflow-x:clip}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 
 /* Sobre mí */
 .perfil{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
@@ -697,6 +698,9 @@ const PAGS=["revistas","cartas","ilustracion","sobre-mi","servicios","colofon"];
 function seccionDe(h){if(PAGS.includes(h))return h;const r=REVISTAS.find(x=>x.slug===h);return r?(r.sec==="locales"?"cartas":"revistas"):null}
 function ir(){
   const h=decodeURIComponent(location.hash.slice(1)),sec=seccionDe(h);
+  /* si el teléfono quedó ampliado (doble toque o pellizco), vuelve al tamaño normal al cambiar de página */
+  const vp=document.querySelector('meta[name="viewport"]');
+  if(vp){vp.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1");setTimeout(()=>vp.setAttribute("content","width=device-width, initial-scale=1"),400)}
   if(sec){
     document.body.classList.add("leyendo");
     PAGS.forEach(id=>{document.getElementById(id).hidden=id!==sec});
