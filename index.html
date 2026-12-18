@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javi Picea · Maquetación e ilustración de revistas electrónicas</title>
+<meta name="claude:search" content="Portafolio web de un maquetador e ilustrador de revistas electrónicas. La portada es una página negra con letras de trazo fino y un planeta, cuya esquina se dobla para revelar una nebulosa. Dentro hay un estante de revistas que se hojean con efecto de pasar página, una galería de ilustraciones del boceto al final, servicios y colofón. Tipo flipbook o visor de revistas al estilo Issuu.">
+<meta name="description" content="Portafolio de Javi Picea: maquetación e ilustración de revistas electrónicas. Hojeá las revistas página a página.">
+<link rel="icon" href="planeta.png">
+<meta property="og:title" content="Javi Picea · Revistas e ilustración">
+<meta property="og:description" content="Maquetación e ilustración de revistas electrónicas.">
+<meta property="og:image" content="revistas/defensoras-defensoras-de-la-diversidad/portada.jpg">
+<style>
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-200-normal.woff2) format("woff2");font-weight:200;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Serif4";src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Serif4";src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Serif4";src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Serif4";src:url(fonts/source-serif-4-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --papel:#efe9dd; --papel2:#e6dfd0; --tinta:#1c1420; --violeta:#4a1d6e; --morado:#7b3fa6;
+  --bermellon:#d9531c; --gris:#6d6470; --linea:rgba(28,20,32,.22);
+  --mono:"Plex",ui-monospace,Menlo,monospace; --serif:"Serif4",Georgia,serif; --display:"Jost","Futura","Century Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.pliego{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ── Cabecera ─────────────────────────── */
+/* Cabecera de página: la línea de la portada que se corta alrededor del planeta */
+.franja{display:flex;align-items:center;padding:22px 0 6px;font-family:var(--display);font-weight:300;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--tinta);white-space:nowrap}
+.franja .raya{flex:1;height:1.5px;background:var(--tinta);min-width:20px}
+.franja span:first-child{margin-right:18px}.franja span:last-child{margin-left:18px}
+.franja b{font-weight:300;color:var(--bermellon);letter-spacing:.08em;margin-left:.3em}
+.franja .orbita{width:72px;height:40px;flex:none;overflow:visible}
+.franja .orbita path,.franja .orbita circle{fill:none;stroke:var(--tinta);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.cabecera{position:relative;padding-top:clamp(10px,2vw,24px)}
+.nombre{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.78;margin:0;
+  font-size:clamp(88px,22.5vw,318px);letter-spacing:-.01em;white-space:nowrap;display:flex;justify-content:space-between}
+.nombre .p{color:var(--violeta)}
+.bajada{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,4vw,64px);padding:34px 0 46px}
+.lema{font-style:italic;font-size:clamp(24px,3.1vw,40px);line-height:1.12;margin:0;max-width:16ch}
+.lema b{font-style:normal;font-weight:600;background:linear-gradient(transparent 62%,rgba(240,74,38,.35) 62%)}
+.sumario{border-left:1.5px solid var(--tinta);padding-left:clamp(14px,2vw,28px)}
+.sumario h2{margin:0 0 8px;font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.sumario ol{list-style:none;margin:0;padding:0}
+.sumario li a{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:6px 0;border-bottom:1px dotted var(--linea);font-size:19px}
+.sumario li a::after{content:"";flex:1;order:2}
+.sumario li a .pag{order:3;font-family:var(--mono);font-size:13px;color:var(--gris)}
+.sumario li a:hover{color:var(--bermellon)}
+
+/* ── Portada: la página que se dobla ──── */
+@property --c{syntax:"<length>";inherits:true;initial-value:150px}
+@property --base{syntax:"<length>";inherits:true;initial-value:150px}
+@property --tiron{syntax:"<length>";inherits:true;initial-value:0px}
+.portada{--base:0px;--ew:clamp(230px,27vw,400px);--c:calc(var(--base) + var(--tiron))}
+.portada.abierta{--base:260vmax;animation:none}
+.portada.abierta .esquina{cursor:pointer}
+.portada{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#000;transition:--base .45s cubic-bezier(.3,.7,.2,1)}
+.portada.abierta{transition:--base 1.4s cubic-bezier(.55,0,.2,1)}
+.nebula{position:absolute;inset:0;background:#05060d url(nebulosa.jpg) center/cover no-repeat}
+.nebula::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 88% 78%,rgba(4,5,12,.86),rgba(4,5,12,.55) 55%,rgba(4,5,12,0) 85%);opacity:0;transition:opacity .6s .8s}
+.portada.abierta .nebula::before{opacity:1}
+.dentro{position:absolute;right:clamp(20px,6vw,90px);bottom:clamp(24px,8vh,90px);display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#fff;text-align:right;
+  opacity:0;transition:opacity .5s .9s}
+.portada.abierta .dentro{opacity:1}
+.dentro .mono{color:#ffd3bf;margin-bottom:8px}
+.dentro a{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(34px,5.6vw,76px);line-height:1.08;text-decoration:none;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.dentro a i{font-style:normal;font-family:var(--mono);font-weight:400;font-size:14px;vertical-align:super;color:#ffd3bf;margin-left:6px}
+.dentro a{color:#fff;transition:color .3s}
+.dentro a:nth-of-type(1):hover,.dentro a:nth-of-type(1):focus-visible{color:#ff3b30}.dentro a:nth-of-type(2):hover,.dentro a:nth-of-type(2):focus-visible{color:#ff9e80}.dentro a:nth-of-type(3):hover,.dentro a:nth-of-type(3):focus-visible{color:#ffd23f}.dentro a:nth-of-type(4):hover,.dentro a:nth-of-type(4):focus-visible{color:#5fd068}
+.dentro a i{color:currentColor;opacity:.8;letter-spacing:0}
+.volver{margin-top:18px;color:#fff;border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.35)}
+.tapa-portada{position:absolute;inset:0;background:#000;color:#fff;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.estrellas{position:absolute;inset:0;width:100%;height:100%}
+.letras{position:absolute;left:clamp(10px,3vw,40px);top:clamp(46px,8vh,90px);width:min(78vw,calc((100svh - 260px)*2.1));height:auto;overflow:visible}
+.trazos>*{stroke-dasharray:1;stroke-dashoffset:1;animation:trazo .9s cubic-bezier(.55,.05,.25,1) forwards}
+.trazos>*:nth-child(1){animation-delay:0.20s}.trazos>*:nth-child(2){animation-delay:0.52s}.trazos>*:nth-child(3){animation-delay:0.84s}.trazos>*:nth-child(4){animation-delay:1.16s}.trazos>*:nth-child(5){animation-delay:1.48s;animation-duration:1.5s}.trazos>*:nth-child(6){animation-delay:1.80s}.trazos>*:nth-child(7){animation-delay:2.12s}.trazos>*:nth-child(8){animation-delay:2.44s}.trazos>*:nth-child(9){animation-delay:2.76s}.trazos>*:nth-child(10){animation-delay:3.08s}.trazos>*:nth-child(11){animation-delay:3.40s}.trazos>*:nth-child(12){animation-delay:3.72s}.trazos>*:nth-child(13){animation-delay:4.04s}
+@keyframes trazo{to{stroke-dashoffset:0}}
+.planeta{animation:aparece 1.4s .9s both}
+.superficie{animation:gira 48s linear infinite}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes gira{to{transform:translateX(-292px)}}
+.firma{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(22px,5vh,48px);display:inline-block}
+.firma h1{margin:0;line-height:0}
+.nombre-svg{display:block;width:clamp(260px,34vw,470px);height:auto;overflow:visible}
+.nombre-svg path{stroke-dasharray:1;stroke-dashoffset:1;stroke:#ff3b30;animation:trazo 1.1s var(--d) cubic-bezier(.6,.1,.2,1) forwards,arcoiris 2.6s var(--d) linear forwards}
+@keyframes arcoiris{0%{stroke:#ff3b30}16%{stroke:#ff9e80}32%{stroke:#ffd23f}48%{stroke:#5fd068}64%{stroke:#3fa9ff}80%{stroke:#a46bff}100%{stroke:#fff}}
+.firma p{margin:14px 0 0;font-family:var(--display);font-weight:300;font-size:clamp(15px,1.7vw,23px);text-transform:uppercase;color:#d8d0dc}
+.letras-sub{display:flex;justify-content:space-between}.letras-sub .esp{width:.4em}
+.esquina{all:unset;cursor:pointer;position:absolute;right:0;bottom:0;width:var(--ew);aspect-ratio:795/612;z-index:2;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .35s}
+.esquina img{display:block;width:100%;height:100%}
+.esquina:hover,.esquina:focus-visible{transform:scale(1.07)}
+.portada.abierta .esquina{opacity:0}
+.pliegue{position:absolute;right:0;bottom:0;width:var(--c);height:var(--c);z-index:2;pointer-events:none}
+.pliegue svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(-6px -4px 10px rgba(0,0,0,.55))}
+.esquina:focus-visible{outline:2px solid #ffb08f;outline-offset:-10px}
+.portada.abierta .esquina{pointer-events:none}
+@media (max-width:700px){
+  .letras{width:92vw;top:clamp(70px,20vh,200px)}
+}
+@media (prefers-reduced-motion:reduce){.nombre-svg path{stroke:#fff!important}.trazos>*,.nombre-svg path{animation:none;stroke-dashoffset:0}.superficie{animation:none}.portada{transition:none;animation:none}}
+
+/* ── Secciones ────────────────────────── */
+.seccion{border-top:1.5px solid var(--tinta);padding:28px 0 72px}
+.cab-seccion{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,40px);align-items:start;margin-bottom:38px}
+.folio{font-family:var(--display);font-weight:200;font-size:clamp(90px,13vw,180px);line-height:1;color:var(--bermellon);letter-spacing:-.01em}
+.cab-seccion h2{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(36px,5vw,68px);line-height:1;margin:0 0 6px}
+.cab-seccion p{margin:10px 0 0;max-width:52ch;color:#3c3240}
+.nota-pie{margin:56px 0 0;padding-top:14px;border-top:1px solid #cfc4b6;max-width:78ch;font-size:14.5px;line-height:1.55;font-style:italic;color:#5a4e60}
+.llamada{color:var(--bermellon);font-size:.9em;margin-left:2px}
+.nota-pie strong{font-weight:600;font-size:1.18em;color:var(--tinta)}
+.nota-pie sup{font-style:normal;color:var(--bermellon);font-size:1.1em;margin-right:4px;vertical-align:-.1em}
+@media (max-width:600px){.cab-seccion>div{display:contents}.cab-seccion h2{align-self:start}.cab-seccion p{grid-column:1/-1}}
+
+/* ── Revistas: portadas con lomo ──────── */
+.estante{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:56px 38px}
+.revista{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:14px}
+.revista:focus-visible .tapa{outline:3px solid var(--bermellon);outline-offset:6px}
+.libro{perspective:1400px;position:relative;padding-right:var(--grosor);aspect-ratio:1/1.42;display:flex;align-items:flex-end}
+.libro .tapa{width:100%}
+.tapa{position:relative;transform-origin:left center;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;
+  box-shadow:var(--hojas),0 18px 28px -14px rgba(28,20,32,.45);background:#fff}
+.tapa img{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover}
+.tapa::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 4%,rgba(255,255,255,.08) 6%,rgba(0,0,0,0) 9%);pointer-events:none}
+.revista:hover .tapa,.revista:focus-visible .tapa{transform:rotateY(-24deg) translateX(-2px)}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.ficha .n{font-family:var(--mono);font-size:13px;color:var(--bermellon)}
+.ficha h3{margin:0;font-size:19px;line-height:1.2;font-weight:600}
+.ficha h3 i{font-weight:400}
+.ficha .datos{grid-column:2;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gris);display:flex;justify-content:space-between}
+.hojear{display:inline-flex;align-items:center}
+.hojear svg{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;overflow:visible}
+.hojear .pupila{fill:currentColor;stroke:none}
+.revista:hover .hojear{color:var(--bermellon)}
+
+/* ── Ilustración ──────────────────────── */
+.mesa{display:grid;grid-template-columns:repeat(12,1fr);gap:46px 30px}
+.grupo{grid-column:span 6;margin:0}
+.grupo.ancho{grid-column:span 12}
+.grupo.tercio{grid-column:span 4}
+.tira{display:flex;gap:12px;align-items:flex-start}
+.tira button{all:unset;cursor:zoom-in;flex:1;min-width:0;background:#fff;box-shadow:0 10px 22px -14px rgba(28,20,32,.5);transition:transform .3s}
+.tira button:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tira button:focus-visible{outline:3px solid var(--bermellon);outline-offset:4px}
+.tira img{width:100%;height:auto}
+.proceso .tira{align-items:center}
+.proceso .flecha{flex:0 0 auto;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bermellon);writing-mode:vertical-rl;transform:rotate(180deg)}
+.grupo figcaption{margin-top:12px;display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--linea);padding-top:8px}
+.grupo figcaption b{font-weight:600}
+.grupo figcaption span{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);margin-left:auto}
+
+/* ── Servicios ────────────────────────── */
+.servicios{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--tinta)}
+.servicios li{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.3fr) 150px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linea)}
+.servicios .sn{font-family:var(--mono);font-size:13px;color:var(--bermellon)}
+.servicios h3{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(20px,2vw,27px);line-height:1.15}
+.servicios p{margin:0;color:#3c3240}
+.servicios .ver,.servicios .etiqueta{justify-self:end;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.servicios .ver{text-decoration:none;border-bottom:1px solid var(--bermellon)}
+.servicios .ver:hover{color:var(--bermellon)}
+.servicios .etiqueta{border:1px dashed var(--gris);padding:4px 8px;color:var(--gris)}
+.servicios .pronto h3,.servicios .pronto p{color:var(--gris)}
+@media (max-width:860px){.servicios li{grid-template-columns:48px 1fr;gap:8px 14px}.servicios p,.servicios .ver,.servicios .etiqueta{grid-column:2;justify-self:start}}
+
+/* Números: todos en la misma letra que los folios */
+.ficha .n,.ficha .datos,.servicios .sn,.sumario li a .pag,.dentro a i,.contador,.grupo figcaption span{font-family:var(--display);font-weight:300;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.04em}
+.ficha .n{font-size:16px}.ficha .datos{font-size:13px}.servicios .sn{font-size:16px}.sumario li a .pag{font-size:15px}.dentro a i{font-size:16px}.contador{font-size:15px}
+
+/* ── Colofón ──────────────────────────── */
+.colofon{background:var(--tinta);color:var(--papel);padding:46px 0 30px}
+.colofon .pliego{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.colofon h2{font-family:var(--display);font-weight:200;letter-spacing:.14em;font-size:clamp(44px,6vw,84px);line-height:1;margin:0;text-transform:uppercase}
+.colofon dl{margin:0;font-size:16px}
+.colofon dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#b9aebd;margin-top:14px}
+.colofon dd{margin:2px 0 0}
+.colofon a{text-decoration-color:var(--bermellon);text-underline-offset:3px}
+.colofon .iconos{display:flex;gap:14px;margin:14px 0 0}
+.icono{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid #6b5f70;border-radius:50%;color:var(--papel);transition:border-color .25s,color .25s}
+.icono svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.icono::after{content:attr(data-dato);position:absolute;left:0;bottom:calc(100% + 10px);transform:translateY(4px);white-space:nowrap;background:var(--papel);color:var(--tinta);font-family:var(--serif);font-size:15px;padding:6px 11px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.icono:hover,.icono:focus-visible{border-color:var(--bermellon);color:var(--bermellon);outline:none}
+.icono:hover::after,.icono:focus-visible::after{opacity:1;transform:none}
+
+.pie{grid-column:1/-1;border-top:1px solid #4a4050;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#b9aebd}
+
+/* ── Lector ───────────────────────────── */
+.lector{position:fixed;inset:0;z-index:50;background:#17111b;color:var(--papel);display:none;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+.lector.abierto{display:grid}
+.lector header,.lector footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,3vw,32px)}
+.lector header h2{margin:0;font-weight:400;font-style:italic;font-size:clamp(16px,2vw,21px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{all:unset;cursor:pointer;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border:1px solid #5a4e60;border-radius:2px;white-space:nowrap}
+.btn:hover,.btn:focus-visible{border-color:var(--bermellon);color:#fff;background:rgba(240,74,38,.15)}
+.btn[disabled]{opacity:.3;pointer-events:none}
+.escenario{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 clamp(8px,3vw,40px)}
+.hoja{background:#fff;overflow:hidden;position:relative}
+.hoja img{width:100%;height:100%;display:block;object-fit:fill;user-select:none;pointer-events:none}
+.enlace{position:absolute;z-index:2;display:block;border-radius:2px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.enlace:hover,.enlace:focus-visible{background:rgba(240,74,38,.16);box-shadow:0 0 0 1.5px rgba(240,74,38,.75);outline:none}
+.escenario .libro-flip{margin:0 auto;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.contador{font-family:var(--mono);font-size:13px;letter-spacing:.08em}
+.cargando{position:absolute;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#b9aebd}
+.pista{font-family:var(--mono);font-size:11.5px;color:#8d8191;letter-spacing:.06em}
+
+/* ── Visor de ilustración ─────────────── */
+.visor{position:fixed;inset:0;z-index:60;background:rgba(23,17,27,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.visor.abierto{display:flex}
+.visor img{max-width:100%;max-height:92vh;box-shadow:0 30px 60px rgba(0,0,0,.5);background:#fff}
+
+@media (max-width:860px){
+  .bajada{grid-template-columns:1fr}
+  .sumario{border-left:0;padding-left:0;border-top:1.5px solid var(--tinta);padding-top:14px}
+  .grupo,.grupo.tercio{grid-column:span 12}
+  .colofon .pliego{grid-template-columns:1fr}
+  .pista{display:none}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .estante{grid-template-columns:repeat(2,1fr);gap:40px 22px}
+  .ficha h3{font-size:16px}
+  .franja{letter-spacing:.2em;font-size:11.5px}.franja span:first-child{margin-right:10px}.franja span:last-child{margin-left:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<section class="portada" id="portada" aria-label="Portada">
+  <div class="nebula">
+    <nav class="dentro" aria-label="Contenido">
+      <span class="mono">Página siguiente</span>
+      <a href="#revistas">Revistas <i>02</i></a>
+      <a href="#ilustracion">Ilustración <i>03</i></a>
+      <a href="#servicios">Servicios <i>04</i></a>
+      <a href="#colofon">Colofón <i>05</i></a>
+      <button class="btn volver" id="volver" type="button">↺ Volver a la portada</button>
+    </nav>
+  </div>
+  <div class="tapa-portada">
+    <canvas class="estrellas" id="estrellas" aria-hidden="true"></canvas>
+    <svg class="letras" viewBox="40 40 900 425" role="img" aria-label="Portfolio">
+      <defs><clipPath id="disco"><circle cx="379.5" cy="272" r="73"/></clipPath><radialGradient id="esfera" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs>
+      <g class="planeta" clip-path="url(#disco)"><image class="superficie" href="planeta-textura.jpg" x="306.5" y="199" width="584" height="146" preserveAspectRatio="none"/><circle cx="379.5" cy="272" r="73" fill="url(#esfera)"/></g>
+      <g class="trazos" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M65 455V68"/>
+        <path pathLength="1" d="M65 68H105A38.5 38.5 0 0 1 105 145H65"/>
+        <path pathLength="1" d="M65 272H291"/>
+        <path pathLength="1" d="M65 347H118"/>
+        <circle pathLength="1" cx="378" cy="272" r="185" stroke-width="7"/>
+        <path pathLength="1" d="M468 272H900"/>
+        <path pathLength="1" d="M590 248V66H900"/>
+        <path pathLength="1" d="M640 66A39.5 39.5 0 0 1 640 145H590"/>
+        <path pathLength="1" d="M645 145L695 248"/>
+        <path pathLength="1" d="M783 66V248"/>
+        <path pathLength="1" d="M590 296V455H690"/>
+        <path pathLength="1" d="M712 296V455"/>
+        <ellipse pathLength="1" cx="825" cy="375.5" rx="74" ry="79.5"/>
+      </g>
+    </svg>
+    <div class="firma">
+      <h1 aria-label="Javi Picea"><svg class="nombre-svg" viewBox="-3 -3 776 106" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" style="--d:1.30s" d="M48 0V74A24 24 0 0 1 0 74"/><path pathLength="1" style="--d:1.42s" d="M82 100L112 0L142 100M93 64H131"/><path pathLength="1" style="--d:1.54s" d="M176 0L206 100L236 0"/><path pathLength="1" style="--d:1.66s" d="M270 0V100"/><path pathLength="1" style="--d:1.78s" d="M 380.0 100 V 0 H 410.0 A 27 27 0 0 1 410.0 54 H 380.0"/><path pathLength="1" style="--d:1.90s" d="M 471.0 0 V 100"/><path pathLength="1" style="--d:2.02s" d="M 586.5 16 A 47 50 0 1 0 586.5 84"/><path pathLength="1" style="--d:2.14s" d="M 676.0 0 H 620.0 V 100 H 676.0 M 620.0 50 H 664.0"/><path pathLength="1" style="--d:2.26s" d="M 710.0 100 L 740.0 0 L 770.0 100 M 721.0 64 H 759.0"/></g></svg></h1>
+      <p aria-label="Diseñador gráfico"><span aria-hidden="true" class="letras-sub"><span>D</span><span>i</span><span>s</span><span>e</span><span>ñ</span><span>a</span><span>d</span><span>o</span><span>r</span><span class="esp"></span><span>g</span><span>r</span><span>á</span><span>f</span><span>i</span><span>c</span><span>o</span></span></p>
+    </div>
+  </div>
+  <div class="pliegue" aria-hidden="true">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="pliegue" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9a959c"/><stop offset=".8" stop-color="#3d3940"/><stop offset="1" stop-color="#1d1a1f"/></linearGradient></defs>
+      <path d="M0 100C14 70 46 28 100 0C74 34 54 58 40 70C26 82 12 92 0 100Z" fill="url(#pliegue)"/>
+    </svg>
+  </div>
+  <button class="esquina" id="esquina" type="button" aria-label="Pasar la página de la portada"><img src="esquina.png" alt="" width="795" height="612"></button>
+</section>
+
+<header class="pliego cabecera">
+  <div class="franja" aria-label="Página 01, presentación">
+    <span>Javi Picea</span><i class="raya"></i>
+    <svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><path d="M-1 20H23M49 20H73"/><circle cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg>
+    <i class="raya"></i><span>Presentación <b>01</b></span>
+  </div>
+  <div class="bajada">
+    <p class="lema"><b>Maquetación e ilustración</b> de revistas electrónicas.</p>
+    <nav class="sumario" aria-label="Sumario">
+      <h2>Sumario</h2>
+      <ol>
+        <li><a href="#revistas">Revistas <span class="pag">p. 02</span></a></li>
+        <li><a href="#ilustracion">Ilustración <span class="pag">p. 03</span></a></li>
+        <li><a href="#servicios">Servicios <span class="pag">p. 04</span></a></li>
+        <li><a href="#colofon">Colofón y contacto <span class="pag">p. 05</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="seccion pliego" id="revistas">
+    <div class="cab-seccion">
+      <div class="folio">02</div>
+      <div>
+        <h2>Revistas</h2>
+        <p>Catorce publicaciones maquetadas e ilustradas: revistas, una memoria, dos cartas, una identidad gráfica y una propuesta de señalética. Abrí cualquiera y pasá las páginas como en papel.<sup class="llamada">*</sup></p>
+      </div>
+    </div>
+    <div class="estante" id="estante"></div>
+    <p class="nota-pie"><sup>*</sup><strong>Las revistas digitales son interactivas.</strong> Sus páginas guardan enlaces que amplían lo que cuenta la narrativa: la historia de cada persona, el origen de un dato, la descripción de un elemento. También llevan directo al contacto, las redes y la web de las asociaciones, entidades y otros sitios que aparecen. Al pasar el ratón sobre la página, se marcan en naranja.</p>
+  </section>
+
+  <section class="seccion pliego" id="ilustracion">
+    <div class="cab-seccion">
+      <div class="folio">03</div>
+      <div>
+        <h2>Ilustración</h2>
+        <p>Del boceto a mano a la pieza terminada: personajes, logos, retratos y carteles.</p>
+      </div>
+    </div>
+    <div class="mesa" id="mesa"></div>
+  </section>
+  <section class="seccion pliego" id="servicios">
+    <div class="cab-seccion">
+      <div class="folio">04</div>
+      <div>
+        <h2>Servicios</h2>
+        <p>Lo que puedo hacer por tu proyecto, de la primera idea al archivo listo para publicar.</p>
+      </div>
+    </div>
+    <ol class="servicios">
+      <li><span class="sn">4.1</span><h3>Maquetación e ilustración de revistas electrónicas</h3><p>Revistas, guías y memorias pensadas para leerse en pantalla, con ilustraciones propias y una lectura cómoda página a página.</p><a href="#revistas" class="ver">Ver revistas</a></li>
+      <li><span class="sn">4.2</span><h3>Ilustración vectorial</h3><p>Personajes, retratos y escenas en vector, desde el boceto a mano hasta la pieza final lista para imprimir o publicar.</p><a href="#ilustracion" class="ver">Ver ilustraciones</a></li>
+      <li><span class="sn">4.3</span><h3>Diseño de identidad gráfica</h3><p>Logotipos y marcas para proyectos, colectivos y asociaciones, con sus colores y su manera de mostrarse.</p><a href="#ilustracion" class="ver">Ver logos</a></li>
+      <li class="pronto"><span class="sn">4.4</span><h3>Páginas web</h3><p>Sitios sencillos y cuidados para mostrar tu trabajo. Esta web es mi primer ejemplo.</p><span class="etiqueta">En formación</span></li>
+      <li class="pronto"><span class="sn">4.5</span><h3>Desarrollo de aplicaciones</h3><p>Herramientas digitales a medida.</p><span class="etiqueta">Próximamente</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="colofon" id="colofon">
+  <div class="pliego">
+    <h2>Colofón</h2>
+    <dl>
+      <dt>Maquetación e ilustración</dt><dd>Javi Picea</dd>
+      <dt>Desde</dt><dd>Alicante, España</dd>
+    </dl>
+    <dl>
+      <dd class="iconos">
+        <a class="icono" href="mailto:javiergonzalez.jar@gmail.com" aria-label="Escribir a javiergonzalez.jar@gmail.com" data-dato="javiergonzalez.jar@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.6 6.4 12 13l8.4-6.6"/></svg></a>
+        <a class="icono" href="tel:+34633797979" aria-label="Llamar al +34 633 79 79 79" data-dato="+34 633 79 79 79"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg></a>
+      </dd>
+    </dl>
+    <div class="pie mono"><span>© Javi Picea</span><span>Fin del número</span></div>
+  </div>
+</footer>
+
+<div class="lector" id="lector" role="dialog" aria-modal="true" aria-labelledby="lector-titulo">
+  <header>
+    <h2 id="lector-titulo"></h2>
+    <button class="btn" id="cerrar" aria-label="Cerrar la revista">Cerrar ✕</button>
+  </header>
+  <div class="escenario" id="escenario"><div class="cargando" id="cargando">Abriendo…</div></div>
+  <footer>
+    <button class="btn" id="ant" aria-label="Página anterior">← Anterior</button>
+    <div style="text-align:center">
+      <div class="contador" id="contador"></div>
+      <div class="pista">También con las flechas del teclado o arrastrando la esquina</div>
+    </div>
+    <button class="btn" id="sig" aria-label="Página siguiente">Siguiente →</button>
+  </footer>
+</div>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Ilustración ampliada"><img id="visor-img" alt=""></div>
+
+<script src="vendor/page-flip.browser.js"></script>
+<script>
+const REVISTAS=[
+ {slug:"defensoras-defensoras-de-derechos",t:"Defensoras",s:"Derechos de las mujeres",p:12,w:1417,h:1500},
+ {slug:"defensoras-defensoras-de-la-diversidad",t:"Defensoras",s:"De la diversidad",p:12,w:1417,h:1500},
+ {slug:"defensoras-defensoras-de-la-tierra-y-los-territorios",t:"Defensoras",s:"De la tierra y los territorios",p:12,w:1417,h:1500},
+ {slug:"defensoras-defensoras-del-agua",t:"Defensoras",s:"Del agua",p:12,w:1417,h:1500},
+ {slug:"diversas-y-empoderadas",t:"Diversas y empoderadas",s:"Guía didáctica",p:24,w:1500,h:1500},
+ {slug:"diversas-y-empoderadas-activistas",t:"Diversas y empoderadas",s:"Historias que inspiran",p:24,w:1500,h:1500},
+ {slug:"sobre-las-olas-del-feminismo",t:"Feministas",s:"Las olas del feminismo",p:28,w:1500,h:1431},
+ {slug:"somos-red-primera-edicion",t:"Somos RED",s:"N.º 01",p:16,w:1061,h:1500},
+ {slug:"somos-red-segunda-edicion",t:"Somos RED",s:"N.º 02",p:21,w:1417,h:1500},
+ {slug:"memoria-aieti-2019",t:"Memoria AIETI",s:"2019",p:44,w:1061,h:1500},
+ {slug:"carta-de-vinos-80-mundos",t:"80 Mundos",s:"Carta de vinos",p:9,w:1055,h:1500},
+ {slug:"carta-pynchon-and-co",t:"Pynchon & Co.",s:"Carta de cafetería",p:10,w:750,h:1500},
+ {slug:"identidad-acdd",t:"ACDD",s:"Identidad gráfica",p:15,w:1061,h:1500},
+ {slug:"senaletica-pynchon",t:"Pynchon & Co.",s:"Propuesta de señalética",p:16,w:1500,h:1117}
+];
+const ILUS=[
+ {slug:"dama-escribiendo-boceto-y-final",t:"Dama escribiendo",n:2,proceso:true},
+ {slug:"nina-boceto-y-final",t:"Niña",n:2,proceso:true},
+ {slug:"ciudad-boceto-y-final",t:"Ciudad",n:2,proceso:true},
+ {slug:"logo-nicaragua-del-boceto-al-logo",t:"Logo",n:2,proceso:true},
+ {slug:"mujeres-que-luchan",t:"Mujeres que luchan",n:5,cls:"ancho"},
+ {slug:"retratos-ilustrados",t:"Retratos ilustrados",n:2},
+ {slug:"madrid-rainbow-open",t:"Madrid Rainbow Open",n:5,cls:"ancho"},
+ {slug:"abril",t:"Abril",n:2},
+ {t:"Güegüex y Esquirín",piezas:[["caballos-geometricos",1,"Güegüex"],["caballos-geometricos",2,"Esquirín"]]},
+ {t:"Logos",piezas:[["logos",2,"Brujas Migrantes"],["logos",1,"Mi"]]},
+ {t:"JK Martinez Enterprise",cls:"ancho",piezas:[["jk-martinez",1,"JK Martinez: propuestas de logotipo"],["jk-martinez",2,"JK Martinez: logotipo final"],["jk-martinez",3,"JK Martinez: tarjeta, frente"],["jk-martinez",4,"JK Martinez: tarjeta, dorso"],["jk-martinez",5,"JK Martinez: formas y paleta"]]},
+ {t:"Marcapáginas",cls:"ancho",piezas:[["marcapaginas",1,"Marcapáginas 80 Mundos, frente"],["marcapaginas",2,"Marcapáginas 80 Mundos, dorso"],["marcapaginas",3,"Marcapáginas Pynchon & Co., frente"],["marcapaginas",4,"Marcapáginas Pynchon & Co., dorso"]]},
+ {slug:"bocetos-de-personajes-y-comic",t:"Bocetos de personajes y cómic",n:3,cls:"ancho"}
+];
+const dos=n=>String(n).padStart(2,"0");
+
+/* Portada: estrellas y página que se pasa */
+(function(){
+  const cv=document.getElementById("estrellas"),ctx=cv.getContext("2d");let est=[],raf;
+  const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function medir(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;
+    const n=Math.round(cv.clientWidth*cv.clientHeight/9000);est=[];
+    for(let i=0;i<n;i++)est.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()**3*1.5+.3)*d,
+      b:.32+Math.random()*.5,            /* brillo propio */
+      f1:Math.random()*6.28,v1:.4+Math.random()*1.8,   /* dos ritmos distintos por estrella */
+      f2:Math.random()*6.28,v2:1.5+Math.random()*3.5,
+      p:Math.random()*Math.random(),      /* cuánto titila: unas casi quietas, otras mucho */
+      prox:performance.now()+Math.random()*14000,dur:350+Math.random()*700,
+      c:(q=>q<.18?"#8fb4ff":q<.30?"#ffc98a":q<.36?"#ff9e80":q<.40?"#b9a0ff":"#fff")(Math.random())});
+    pintar(performance.now())}
+  function pintar(t){ctx.clearRect(0,0,cv.width,cv.height);
+    for(const s of est){
+      const w=(.6*Math.sin(s.f1+t/1000*s.v1)+.4*Math.sin(s.f2+t/1000*s.v2))*.5+.5; /* 0..1 irregular */
+      let a=s.b*(1-s.p)+s.b*s.p*Math.pow(w,2.2)*1.9;
+      /* destello: de vez en cuando una estrella sola se enciende un instante */
+      if(t>s.prox){const k=(t-s.prox)/s.dur;
+        if(k>=1){s.prox=t+4000+Math.random()*16000;s.dur=350+Math.random()*700}
+        else a+=(1-a)*Math.sin(k*Math.PI)**2}
+      a=Math.min(a,1);ctx.globalAlpha=a;ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,s.r*(1+.35*Math.max(0,a-.6)),0,6.283);ctx.fill()}
+    if(!quieto)raf=requestAnimationFrame(pintar)}
+  addEventListener("resize",()=>{cancelAnimationFrame(raf);medir()});medir();
+  const portada=document.getElementById("portada");
+  document.getElementById("esquina").addEventListener("click",()=>{portada.classList.add("abierta");setTimeout(()=>document.querySelector(".dentro a").focus({preventScroll:true}),1400)});
+  document.getElementById("volver").addEventListener("click",()=>{portada.classList.remove("abierta");document.getElementById("esquina").focus()});
+})();
+
+/* Estante */
+const estante=document.getElementById("estante");
+REVISTAS.forEach((r,i)=>{
+  const g=Math.max(4,Math.round(r.p/2.6));            // grosor del lomo según páginas
+  let hojas=[];for(let k=1;k<=g;k+=1)hojas.push(`${k}px ${k*.5}px 0 ${k%3?'#fbf8f2':'#ddd5c6'}`);
+  const b=document.createElement("button");b.className="revista";b.type="button";
+  b.style.setProperty("--grosor",g+"px");b.style.setProperty("--hojas",hojas.join(","));b.style.setProperty("--ar",`${r.w}/${r.h}`);
+  b.setAttribute("aria-label",`Hojear ${r.t}, ${r.s}, ${r.p} páginas`);
+  b.innerHTML=`<div class="libro"><div class="tapa"><img loading="lazy" src="revistas/${r.slug}/portada.jpg" alt="Portada de ${r.t}, ${r.s}" width="${r.w}" height="${r.h}"></div></div>
+   <div class="ficha"><span class="n">${dos(i+1)}</span><h3>${r.t} <i>· ${r.s}</i></h3><div class="datos"><span>${r.p} págs.</span><span class="hojear" aria-hidden="true"><svg viewBox="0 0 24 14" width="22" height="13"><path d="M1.5 7C4.5 2.6 8 1 12 1s7.5 1.6 10.5 6C19.5 11.4 16 13 12 13S4.5 11.4 1.5 7Z"/><circle cx="12" cy="7" r="3.1"/><circle class="pupila" cx="12" cy="7" r="1.1"/></svg></span></div></div>`;
+  b.addEventListener("click",()=>abrir(r,b));
+  estante.appendChild(b);
+});
+
+/* Mesa de ilustración */
+const mesa=document.getElementById("mesa"),visor=document.getElementById("visor"),visorImg=document.getElementById("visor-img");
+ILUS.forEach(g=>{
+  const f=document.createElement("figure");f.className="grupo "+(g.cls||"")+(g.proceso?" proceso":"");
+  let html='<div class="tira">';
+  const piezas=g.piezas||Array.from({length:g.n},(_,i)=>[g.slug,i+1]);g.n=piezas.length;
+  piezas.forEach(([slug,k,nombre])=>{
+    const alt=nombre||(g.proceso?(k===1?`${g.t}: boceto`:`${g.t}: pieza final`):`${g.t}, ${k} de ${g.n}`);
+    html+=`<button type="button" aria-label="Ampliar ${alt}"><img loading="lazy" src="ilustraciones/${slug}/${dos(k)}.jpg" alt="${alt}"></button>`;
+    if(g.proceso&&k===1)html+='<span class="flecha">boceto → final</span>';
+  });
+  html+=`</div><figcaption><b>${g.t}</b><span>${g.proceso?'Proceso':g.n>1?g.n+' piezas':'1 pieza'}</span></figcaption>`;
+  f.innerHTML=html;mesa.appendChild(f);
+});
+mesa.addEventListener("click",e=>{const im=e.target.closest("button")?.querySelector("img");if(!im)return;visorImg.src=im.src;visorImg.alt=im.alt;visor.classList.add("abierto")});
+visor.addEventListener("click",()=>visor.classList.remove("abierto"));
+
+/* Lector con efecto de pasar página */
+const lector=document.getElementById("lector"),escenario=document.getElementById("escenario"),contador=document.getElementById("contador"),
+      ant=document.getElementById("ant"),sig=document.getElementById("sig"),cargando=document.getElementById("cargando");
+let flip=null,actual=null,origen=null;
+function medidas(r){
+  const cs=getComputedStyle(escenario),H=escenario.clientHeight-24,W=escenario.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-8, ratio=r.w/r.h;
+  const portrait=W<720;
+  let h=H, w=h*ratio;
+  const ancho=portrait?w:w*2;
+  if(ancho>W){w=portrait?W:W/2;h=w/ratio}
+  return {w:Math.floor(w),h:Math.floor(h),portrait};
+}
+function contar(){
+  if(!flip)return;
+  const i=flip.getCurrentPageIndex(),n=flip.getPageCount(),port=flip.getOrientation()==="portrait";
+  let txt;
+  if(port||i===0||i===n-1&&n%2===0)txt=`Página ${dos(i+1)} de ${dos(n)}`;
+  else{const a=i%2?i:i-1;txt=`Páginas ${dos(a+1)}–${dos(Math.min(a+2,n))} de ${dos(n)}`}
+  const el=escenario.querySelector('.libro-flip');if(el)el.style.transform=port?'':(i===0?'translateX(-25%)':(i>=n-1&&n%2===0?'translateX(25%)':''));
+  contador.textContent=txt;ant.disabled=i===0;sig.disabled=i>=n-(port?1:2)&&i!==0?true:i>=n-1;
+}
+let ENLACES={};const enlacesListos=fetch("revistas/enlaces.json").then(x=>x.json()).then(j=>{ENLACES=j}).catch(()=>{});
+escenario.addEventListener("click",e=>{const a=e.target.closest("a.enlace");if(a&&a.dataset.pagina){e.preventDefault();flip&&flip.flip(+a.dataset.pagina)}});
+function montar(r){
+  if(flip){try{flip.destroy()}catch(e){}flip=null}
+  escenario.querySelectorAll(".libro-flip").forEach(n=>n.remove());
+  const m=medidas(r),el=document.createElement("div");el.className="libro-flip";escenario.appendChild(el);
+  const pag=[];for(let k=1;k<=r.p;k++)pag.push(`revistas/${r.slug}/${dos(k)}.jpg`);
+  cargando.style.display="block";
+  flip=new St.PageFlip(el,{width:m.w,height:m.h,size:"fixed",showCover:true,usePortrait:m.portrait,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true,clickEventForward:true});
+  flip.on("init",()=>{cargando.style.display="none";contar()});
+  flip.on("flip",contar);flip.on("changeOrientation",contar);
+  // precarga para que no se vea en blanco
+  Promise.all([enlacesListos,...pag.slice(0,4).map(src=>new Promise(ok=>{const i=new Image();i.onload=i.onerror=ok;i.src=src}))]).then(()=>{
+    if(!flip)return;
+    /* cada página es HTML: la imagen y, encima, los enlaces que tenía el PDF original */
+    const L=(ENLACES[r.slug]||[]);
+    const hojas=pag.map((src,i)=>{
+      const d=document.createElement("div");d.className="hoja";
+      d.innerHTML=`<img src="${src}" alt="" draggable="false" ${i>3?'loading="lazy"':''}>`;
+      L.filter(l=>l[0]===i).forEach(l=>{
+        const a=document.createElement("a");a.className="enlace";
+        a.style.cssText=`left:${l[1]}%;top:${l[2]}%;width:${l[3]}%;height:${l[4]}%`;
+        if(l[5].startsWith("#p")){a.href="#";a.dataset.pagina=l[5].slice(2);a.setAttribute("aria-label",`Ir a la página ${+l[5].slice(2)+1}`)}
+        else{a.href=l[5];a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",l[5].replace(/^mailto:/,"Escribir a ").replace(/^https?:\/\/(www\.)?/,"Abrir "))}
+        d.appendChild(a);
+      });
+      return d;
+    });
+    flip.loadFromHTML(hojas);
+  });
+}
+function abrir(r,btn){
+  actual=r;origen=btn;document.getElementById("lector-titulo").textContent=`${r.t} · ${r.s}`;
+  lector.classList.add("abierto");document.body.style.overflow="hidden";
+  requestAnimationFrame(()=>montar(r));document.getElementById("cerrar").focus();
+  history.replaceState(null,"","#"+r.slug);
+}
+function cerrar(){
+  lector.classList.remove("abierto");document.body.style.overflow="";
+  if(flip){try{flip.destroy()}catch(e){}flip=null}escenario.querySelectorAll(".libro-flip").forEach(n=>n.remove());
+  history.replaceState(null,"","#revistas");origen&&origen.focus();
+}
+document.getElementById("cerrar").onclick=cerrar;
+ant.onclick=()=>flip&&flip.flipPrev();sig.onclick=()=>flip&&flip.flipNext();
+document.addEventListener("keydown",e=>{
+  if(visor.classList.contains("abierto")&&e.key==="Escape")return visor.classList.remove("abierto");
+  if(!lector.classList.contains("abierto"))return;
+  if(e.key==="Escape")cerrar();if(e.key==="ArrowRight")flip&&flip.flipNext();if(e.key==="ArrowLeft")flip&&flip.flipPrev();
+});
+let t;addEventListener("resize",()=>{if(!lector.classList.contains("abierto"))return;clearTimeout(t);t=setTimeout(()=>{const i=flip?flip.getCurrentPageIndex():0;montar(actual);flip.on("init",()=>{flip.turnToPage(i);contar()})},250)});
+/* enlace directo a una revista: …/#memoria-aieti-2019 */
+const h=location.hash.slice(1),dir=REVISTAS.find(r=>r.slug===h);
+if(dir)abrir(dir,estante.children[REVISTAS.indexOf(dir)]);
+
+/* Folios: el número mide justo desde el alto de las mayúsculas del título
+   hasta la línea base del último renglón del texto */
+(function(){
+  const cv=document.createElement('canvas').getContext('2d');
+  function metr(el,txt){
+    const cs=getComputedStyle(el);
+    cv.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m=cv.measureText(txt), fs=parseFloat(cs.fontSize);
+    let lh=parseFloat(cs.lineHeight); if(isNaN(lh)) lh=fs*1.2;
+    const asc=m.fontBoundingBoxAscent, desc=m.fontBoundingBoxDescent;
+    return {fs,lh,asc,desc,top:m.actualBoundingBoxAscent,bot:m.actualBoundingBoxDescent,
+      base:(lh-(asc+desc))/2+asc}; /* línea base desde el borde de arriba del renglón */
+  }
+  function ajustar(){
+    document.querySelectorAll('.cab-seccion').forEach(cab=>{
+      const f=cab.querySelector('.folio'),h=cab.querySelector('h2'),p=cab.querySelector('p');
+      if(!f||!h||!p) return;
+      f.style.marginTop='0px';
+      const mh=metr(h,h.textContent.toUpperCase()), rh=h.getBoundingClientRect();
+      const capTop=rh.top+mh.base-mh.top;
+      const mp=metr(p,'x'), rp=p.getBoundingClientRect();
+      /* en móvil el texto va debajo: el número se ajusta solo al título */
+      const debajo=getComputedStyle(p).gridColumnStart==='1';
+      const pBase=debajo?rh.top+mh.base:rp.bottom-mp.lh+mp.base;
+      f.style.fontSize='100px';
+      const m100=metr(f,f.textContent);
+      const alto=pBase-capTop;
+      const fs=alto/(m100.top/100);
+      f.style.fontSize=fs.toFixed(2)+'px';
+      const mf=metr(f,f.textContent), rf=f.getBoundingClientRect();
+      const fBase=rf.top+mf.base;
+      f.style.marginTop=(pBase-fBase).toFixed(2)+'px';
+    });
+  }
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(ajustar);
+  let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(ajustar,80)});
+})();
+</script>
+</body>
+</html>
