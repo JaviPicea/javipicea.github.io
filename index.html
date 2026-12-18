@@ -283,7 +283,14 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .lema-trazo span{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.24em;font-size:14px;line-height:1.7;color:#3c3240}
 .llamada-accion{display:inline-block;margin-top:44px;padding:14px 26px;border:1.5px solid var(--tinta);font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.28em;font-size:14px;color:var(--tinta);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
 .llamada-accion:hover,.llamada-accion:focus-visible{background:var(--bermellon);border-color:var(--bermellon);color:#fff;outline:none}
-@media (max-width:760px){.perfil{grid-template-columns:1fr}.retrato{position:static;max-width:340px}.metodo ol,</style>
+@media (max-width:760px){.perfil{grid-template-columns:1fr}.retrato{position:static;max-width:340px}.metodo ol{grid-template-columns:1fr;gap:18px}.lema-trazo{gap:18px}.lema-trazo svg{width:72px;height:48px}}
+/* Sobre mí: el número mide lo mismo que el título y el lugar va justificado debajo */
+.cab-corta>div{justify-self:start;display:inline-block}
+.cab-corta h2{margin-right:-.14em}
+.cab-corta p{margin:12px 0 0;max-width:none;font-family:var(--display);font-weight:300;text-transform:uppercase;font-size:clamp(13px,1.3vw,17px);color:#3c3240}
+.cab-corta .letras-sub .esp{width:.6em}
+@media (max-width:600px){.cab-corta>div{display:inline-block}.cab-corta p{grid-column:auto}}
+</style>
 </head>
 <body>
 
@@ -292,7 +299,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
     <nav class="dentro" aria-label="Contenido">
       <span class="mono">Página siguiente</span>
       <a href="#revistas">Revistas <i>02</i></a>
-      <a href="#cartas">Cartas y señalética <i>03</i></a>
+      <a href="#cartas">Espacios <i>03</i></a>
       <a href="#ilustracion">Ilustración <i>04</i></a>
       <a href="#sobre-mi">Sobre mí <i>05</i></a>
       <a href="#servicios">Servicios <i>06</i></a>
@@ -345,7 +352,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
       <h2>Sumario</h2>
       <ol>
         <li><a href="#revistas">Revistas <span class="pag">p. 02</span></a></li>
-        <li><a href="#cartas">Cartas y señalética <span class="pag">p. 03</span></a></li>
+        <li><a href="#cartas">Espacios <span class="pag">p. 03</span></a></li>
         <li><a href="#ilustracion">Ilustración <span class="pag">p. 04</span></a></li>
         <li><a href="#servicios">Servicios <span class="pag">p. 05</span></a></li>
         <li><a href="#colofon">Colofón y contacto <span class="pag">p. 06</span></a></li>
@@ -369,18 +376,18 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
     <div class="estante" id="estante"></div>
     <p class="nota-pie"><sup>†</sup><strong>Serie Defensoras (01–04).</strong> Cuatro números para visibilizar y compartir el activismo de mujeres feministas que, desde sus territorios, defienden la igualdad y el empoderamiento de las mujeres. Cada edición tiene su propio enfoque: mujeres que transforman los derechos de las mujeres, el derecho a la diversidad, la defensa de la tierra y los territorios, y la del agua.</p>
     <p class="nota-pie nota-sigue"><sup>*</sup><strong>Las revistas digitales son interactivas.</strong> Sus páginas guardan enlaces que amplían lo que cuenta la narrativa: la historia de cada persona, el origen de un dato, la descripción de un elemento. También llevan directo al contacto, las redes y la web de las asociaciones, entidades y otros sitios que aparecen. Al pasar el ratón sobre la página, se marcan en naranja.</p>
-    <a class="pasar" href="#cartas"><span>Página siguiente</span>Cartas y señalética <b>03</b></a>
+    <a class="pasar" href="#cartas"><span>Página siguiente</span>Espacios <b>03</b></a>
   </section>
 
   <section class="seccion pliego" id="cartas">
     <div class="franja">
-      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Cartas y señalética <b>03</b></span>
+      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Espacios <b>03</b></span>
     </div>
     <div class="cab-seccion">
       <div class="folio">03</div>
       <div>
-        <h2>Cartas y señalética</h2>
-        <p>Diseño para leerse en la mesa y orientarse en el local: cartas de vinos y de cafetería, y una propuesta de señalética para una librería con café.</p>
+        <h2>Espacios</h2>
+        <p>Cartas y señalética: diseño para leerse en la mesa y orientarse en el local. Cartas de vinos y de cafetería, y una propuesta de señalética para una librería con café.</p>
       </div>
     </div>
     <div class="estante" id="estante-locales"></div>
@@ -405,11 +412,11 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
     <div class="franja">
       <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Sobre mí <b>05</b></span>
     </div>
-    <div class="cab-seccion">
+    <div class="cab-seccion cab-corta">
       <div class="folio">05</div>
       <div>
         <h2>Sobre mí</h2>
-        <p>Alicante, España</p>
+        <p aria-label="Alicante, España"><span class="letras-sub" aria-hidden="true"><span>A</span><span>l</span><span>i</span><span>c</span><span>a</span><span>n</span><span>t</span><span>e</span><span>,</span><span class="esp"></span><span>E</span><span>s</span><span>p</span><span>a</span><span>ñ</span><span>a</span></span></p>
       </div>
     </div>
     <div class="perfil">
@@ -721,7 +728,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
       const capTop=rh.top+mh.base-mh.top;
       const mp=metr(p,'x'), rp=p.getBoundingClientRect();
       /* en móvil el texto va debajo: el número se ajusta solo al título */
-      const debajo=getComputedStyle(p).gridColumnStart==='1';
+      const debajo=getComputedStyle(p).gridColumnStart==='1'||cab.classList.contains('cab-corta');
       const pBase=debajo?rh.top+mh.base:rp.bottom-mp.lh+mp.base;
       f.style.fontSize='100px';
       const m100=metr(f,f.textContent);
