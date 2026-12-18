@@ -118,6 +118,7 @@ img{display:block;max-width:100%}
 .cab-seccion p{margin:10px 0 0;max-width:52ch;color:#3c3240}
 .nota-pie{margin:56px 0 0;padding-top:14px;border-top:1px solid #cfc4b6;max-width:78ch;font-size:14.5px;line-height:1.55;font-style:italic;color:#5a4e60}
 .llamada{color:var(--bermellon);font-size:.9em;margin-left:2px}
+.nota-sigue{margin-top:14px;padding-top:0;border-top:0}
 .nota-grupo em{font-style:normal}
 .nota-grupo{margin:14px 0 0;padding-top:0;border-top:0;font-size:13.5px}
 .nota-pie strong{font-weight:600;font-size:1.18em;color:var(--tinta)}
@@ -314,7 +315,8 @@ img{display:block;max-width:100%}
       </div>
     </div>
     <div class="estante" id="estante"></div>
-    <p class="nota-pie"><sup>*</sup><strong>Las revistas digitales son interactivas.</strong> Sus páginas guardan enlaces que amplían lo que cuenta la narrativa: la historia de cada persona, el origen de un dato, la descripción de un elemento. También llevan directo al contacto, las redes y la web de las asociaciones, entidades y otros sitios que aparecen. Al pasar el ratón sobre la página, se marcan en naranja.</p>
+    <p class="nota-pie"><sup>†</sup><strong>Serie Defensoras (01–04).</strong> Cuatro números para visibilizar y compartir el activismo de mujeres feministas que, desde sus territorios, defienden la igualdad y el empoderamiento de las mujeres. Cada edición tiene su propio enfoque: mujeres que transforman los derechos de las mujeres, el derecho a la diversidad, la defensa de la tierra y los territorios, y la del agua.</p>
+    <p class="nota-pie nota-sigue"><sup>*</sup><strong>Las revistas digitales son interactivas.</strong> Sus páginas guardan enlaces que amplían lo que cuenta la narrativa: la historia de cada persona, el origen de un dato, la descripción de un elemento. También llevan directo al contacto, las redes y la web de las asociaciones, entidades y otros sitios que aparecen. Al pasar el ratón sobre la página, se marcan en naranja.</p>
   </section>
 
   <section class="seccion pliego" id="cartas">
@@ -472,7 +474,7 @@ REVISTAS.forEach(r=>{
   b.style.setProperty("--grosor",g+"px");b.style.setProperty("--hojas",hojas.join(","));b.style.setProperty("--ar",`${r.w}/${r.h}`);
   b.setAttribute("aria-label",`Hojear ${r.t}, ${r.s}, ${r.p} páginas`);
   b.innerHTML=`<div class="libro"><div class="tapa"><img loading="lazy" src="revistas/${r.slug}/portada.jpg" alt="Portada de ${r.t}, ${r.s}" width="${r.w}" height="${r.h}"></div></div>
-   <div class="ficha"><span class="n">${dos(i)}</span><h3>${r.t} <i>· ${r.s}</i></h3><div class="datos"><span>${r.p} págs.</span><span class="hojear" aria-hidden="true"><svg viewBox="0 0 24 14" width="22" height="13"><path d="M1.5 7C4.5 2.6 8 1 12 1s7.5 1.6 10.5 6C19.5 11.4 16 13 12 13S4.5 11.4 1.5 7Z"/><circle cx="12" cy="7" r="3.1"/><circle class="pupila" cx="12" cy="7" r="1.1"/></svg></span></div></div>`;
+   <div class="ficha"><span class="n">${dos(i)}</span><h3>${r.t}${r.t==="Defensoras"?'<sup class="llamada">†</sup>':""} <i>· ${r.s}</i></h3><div class="datos"><span>${r.p} págs.</span><span class="hojear" aria-hidden="true"><svg viewBox="0 0 24 14" width="22" height="13"><path d="M1.5 7C4.5 2.6 8 1 12 1s7.5 1.6 10.5 6C19.5 11.4 16 13 12 13S4.5 11.4 1.5 7Z"/><circle cx="12" cy="7" r="3.1"/><circle class="pupila" cx="12" cy="7" r="1.1"/></svg></span></div></div>`;
   b.dataset.slug=r.slug;b.addEventListener("click",()=>abrir(r,b));
   estantes[sec].appendChild(b);
 });
