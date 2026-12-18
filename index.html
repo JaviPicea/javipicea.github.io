@@ -310,6 +310,22 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .retrato figcaption{margin-top:26px}
 @media (prefers-reduced-motion:reduce){.retrato .l,.retrato .astro,.retrato .astro .anillo{transition:none}.retrato .astro image{animation:none}}
 @media (max-width:760px){.retrato .marco{margin:22px 34px 0 16px}}
+
+/* Formulario «Cuéntame tu proyecto» */
+.form-proyecto{margin-top:28px;max-width:640px;display:grid;gap:22px}
+.form-proyecto .fila{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.form-proyecto label{display:grid;gap:6px;font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--gris)}
+.form-proyecto input,.form-proyecto textarea{all:unset;box-sizing:border-box;width:100%;font-family:var(--serif);font-size:17px;letter-spacing:0;text-transform:none;color:var(--tinta);border-bottom:1.5px solid var(--tinta);padding:8px 0;transition:border-color .25s}
+.form-proyecto textarea{resize:vertical;min-height:96px;line-height:1.5}
+.form-proyecto input:focus,.form-proyecto textarea:focus{border-color:var(--bermellon)}
+.form-proyecto ::placeholder{color:#a79bab;font-style:italic}
+.form-proyecto .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-proyecto .acciones{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.form-proyecto .acciones .llamada-accion{margin-top:0;cursor:pointer}
+.form-proyecto .estado{margin:0;font-style:italic;color:#3c3240}
+.llamada-accion{cursor:pointer;background:none}
+.llamada-accion[aria-expanded="true"]{background:var(--tinta);color:var(--papel)}
+@media (max-width:600px){.form-proyecto .fila{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -460,7 +476,16 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
       </ol>
     </div>
     <p class="lema-trazo"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M3 34C12 30 16 8 27 9s5 23 15 21 10-19 15-22"/></svg><span>Del boceto a mano<br>a la pieza terminada</span></p>
-    <a class="llamada-accion" href="#colofon">Cuéntame tu proyecto</a>
+    <button class="llamada-accion" id="abrir-form" type="button" aria-expanded="false" aria-controls="form-proyecto">Cuéntame tu proyecto</button>
+    <form class="form-proyecto" id="form-proyecto" hidden>
+      <div class="fila">
+        <label>Nombre<input name="nombre" type="text" autocomplete="name" required></label>
+        <label>Correo<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Tu proyecto<textarea name="proyecto" rows="4" required placeholder="Qué quieres hacer, para quién y para cuándo."></textarea></label>
+      <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="acciones"><button type="submit" class="llamada-accion">Enviar</button><p class="estado" role="status"></p></div>
+    </form>
     <a class="pasar" href="#servicios"><span>Página siguiente</span>Servicios <b>06</b></a>
   </section>
 
@@ -764,6 +789,25 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   window.ajustarFolios=()=>requestAnimationFrame(ajustar);
   (document.fonts?document.fonts.ready:Promise.resolve()).then(ajustar);
   let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(ajustar,80)});
+})();
+
+/* Formulario de proyecto: se abre con el botón y se envía a mi correo (FormSubmit) */
+(function(){
+  const btn=document.getElementById("abrir-form"),f=document.getElementById("form-proyecto");if(!btn||!f)return;
+  const estado=f.querySelector(".estado");
+  btn.addEventListener("click",()=>{const abierto=f.hidden;f.hidden=!abierto;btn.setAttribute("aria-expanded",abierto);if(abierto)f.querySelector("input").focus()});
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(f));if(d._honey)return;
+    const enviar=f.querySelector('button[type="submit"]');enviar.disabled=true;estado.textContent="Enviando…";
+    try{
+      const r=await fetch("https://formsubmit.co/ajax/javiergonzalez.jar@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+        body:JSON.stringify({Nombre:d.nombre,Correo:d.email,Proyecto:d.proyecto,_replyto:d.email,_subject:"Nuevo proyecto desde javipicea.github.io",_template:"table"})});
+      if(!r.ok)throw 0;
+      f.reset();estado.textContent="¡Gracias! Te respondo pronto.";
+    }catch(_){estado.innerHTML='No se pudo enviar. Escríbeme a <a href="mailto:javiergonzalez.jar@gmail.com">javiergonzalez.jar@gmail.com</a>.'}
+    enviar.disabled=false;
+  });
 })();
 </script>
 </body>
