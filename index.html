@@ -121,6 +121,7 @@ img{display:block;max-width:100%}
 .llamada{color:var(--bermellon);font-size:.9em;margin-left:2px}
 .nota-sigue{margin-top:14px;padding-top:0;border-top:0}
 .nota-grupo em{font-style:normal}
+.nota-grupo strong em{font-style:italic}
 .nota-grupo{margin:14px 0 0;padding-top:0;border-top:0;font-size:13.5px}
 .nota-pie strong{font-weight:600;font-size:1.18em;color:var(--tinta)}
 .nota-pie sup{font-style:normal;color:var(--bermellon);font-size:1.1em;margin-right:4px;vertical-align:-.1em}
@@ -457,7 +458,8 @@ const ILUS=[
  {t:"JK Martinez Enterprise",cls:"ancho",piezas:[["jk-martinez",1,"JK Martinez: propuestas de logotipo"],["jk-martinez",2,"JK Martinez: logotipo final"],["jk-martinez",3,"JK Martinez: tarjeta, frente"],["jk-martinez",4,"JK Martinez: tarjeta, dorso"],["jk-martinez",5,"JK Martinez: formas y paleta"]]},
  {t:"Marcapáginas",cls:"ancho",piezas:[["marcapaginas",1,"Marcapáginas 80 Mundos, frente"],["marcapaginas",2,"Marcapáginas 80 Mundos, dorso"],["marcapaginas",3,"Marcapáginas Pynchon & Co., frente"],["marcapaginas",4,"Marcapáginas Pynchon & Co., dorso"]],
    nota:"<strong>Los marcapáginas son interactivos.</strong> Su código QR lleva a la carta del establecimiento: en 80 Mundos, a la carta de vinos; en Pynchon & Co., a la carta de la casa. Un objeto de papel que acompaña la lectura y, de paso, abre la puerta a los servicios del lugar."},
- {slug:"bocetos-de-personajes-y-comic",t:"Bocetos de personajes y cómic",n:3,cls:"ancho"}
+ {slug:"bocetos-de-personajes-y-comic",t:"Bocetos de personajes y cómic",n:3,cls:"ancho",
+   nota:"<strong>Bocetos para la colección <em>Ejercite su Mente</em></strong>, de José Luis, publicada en Amazon: <em>Vida social</em>, <em>Protocolo en la mesa</em> y <em>Cualidades humanas y responsabilidad</em>. Personajes saludándose, conversando y compartiendo mesa, dibujados a lápiz para ilustrar las situaciones de cada volumen."}
 ];
 const dos=n=>String(n).padStart(2,"0");
 
