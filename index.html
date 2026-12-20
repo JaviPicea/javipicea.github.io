@@ -330,9 +330,10 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
 /* ── el doblez de la portada, dibujado con código: la hoja se pliega por la esquina ── */
 /* debajo se ve la nebulosa limpia; el velo oscuro y el menú aparecen a medida que se despliega la hoja */
 .portada .nebula::before,.portada .dentro{opacity:var(--velo,0);transition:none}
-.portada.abierta{--velo:1}
+.portada.abierta .nebula,.portada.abierta .dentro{--velo:1}
 .doblez{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-#solapa{filter:url(#f-solapa)}
+.nebula,.tapa-portada,.doblez{will-change:transform}
+.nebula::before,.dentro{will-change:opacity}
 .esquina{all:unset;position:absolute;right:0;bottom:0;width:110px;height:110px;z-index:3;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .esquina:active{cursor:grabbing}
 .esquina:focus-visible{outline:1px solid #ffb08f;outline-offset:-6px}
@@ -343,6 +344,10 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
 .sena i::after{content:"";position:absolute;inset:-1px;border:1px solid #fff;border-radius:50%;animation:onda 2.4s ease-out infinite}
 @keyframes onda{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sena i::after{animation:none}}
+/* menú: el número mide lo mismo que el título (misma letra y tamaño), en naranja, y cambia de color con él */
+.dentro a{padding-right:0}
+.dentro a i{position:static;display:inline-block;min-width:1.3em;margin-left:.5em;text-align:right;font-family:var(--display);font-weight:300;font-size:1em!important;line-height:inherit;letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums;color:var(--bermellon);opacity:1;transition:color .3s}
+.dentro a:hover i,.dentro a:focus-visible i{color:inherit}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -404,7 +409,6 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
     <defs>
       <linearGradient id="g-solapa" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5d5862"/><stop offset=".07" stop-color="#dcd8e0"/><stop offset=".22" stop-color="#f4f2f6"/><stop offset=".62" stop-color="#bcb7c1"/><stop offset="1" stop-color="#8a8590"/></linearGradient>
       <linearGradient id="g-sombra" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-      <filter id="f-solapa" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="-5" dy="-4" stdDeviation="8" flood-color="#000" flood-opacity=".75"/></filter>
     </defs>
     <polygon id="sombra-fondo" fill="url(#g-sombra)"/>
     <path id="solapa" fill="url(#g-solapa)"/>
@@ -633,9 +637,13 @@ const dos=n=>String(n).padStart(2,"0");
 (function(){
   const cv=document.getElementById("estrellas"),ctx=cv.getContext("2d");let est=[],raf;
   const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function medir(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;
-    const n=Math.round(cv.clientWidth*cv.clientHeight/9000);est=[];
-    for(let i=0;i<n;i++)est.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()**3*1.5+.3)*d,
+  let ancho=0;const d=Math.min(devicePixelRatio||1,2);
+  function medir(){cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ctx.setTransform(d,0,0,d,0,0);
+    /* solo se sortean de nuevo si cambia el ancho (girar el teléfono); si cambia el alto, quedan donde estaban */
+    if(est.length&&Math.abs(cv.clientWidth-ancho)<2){pintar(performance.now());return}
+    ancho=cv.clientWidth;const AW=cv.clientWidth,AH=Math.max(cv.clientHeight,screen.height||0,innerHeight)*1.15;
+    const n=Math.round(AW*AH/9000);est=[];
+    for(let i=0;i<n;i++)est.push({x:Math.random()*AW,y:Math.random()*AH,r:Math.random()**3*1.5+.3,
       b:.32+Math.random()*.5,            /* brillo propio */
       f1:Math.random()*6.28,v1:.4+Math.random()*1.8,   /* dos ritmos distintos por estrella */
       f2:Math.random()*6.28,v2:1.5+Math.random()*3.5,
@@ -643,8 +651,9 @@ const dos=n=>String(n).padStart(2,"0");
       prox:performance.now()+Math.random()*14000,dur:350+Math.random()*700,
       c:(q=>q<.18?"#8fb4ff":q<.30?"#ffc98a":q<.36?"#ff9e80":q<.40?"#b9a0ff":"#fff")(Math.random())});
     pintar(performance.now())}
-  function pintar(t){ctx.clearRect(0,0,cv.width,cv.height);
-    for(const s of est){
+  function pintar(t){ctx.clearRect(0,0,cv.width/d,cv.height/d);
+    const vh=cv.clientHeight+4;
+    for(const s of est){if(s.y>vh)continue;
       const w=(.6*Math.sin(s.f1+t/1000*s.v1)+.4*Math.sin(s.f2+t/1000*s.v2))*.5+.5; /* 0..1 irregular */
       let a=s.b*(1-s.p)+s.b*s.p*Math.pow(w,2.2)*1.9;
       /* destello: de vez en cuando una estrella sola se enciende un instante */
@@ -661,7 +670,8 @@ const dos=n=>String(n).padStart(2,"0");
   const dTapa=portada.querySelector(".tapa-portada"),dSolapa=document.getElementById("solapa"),sombraF=document.getElementById("sombra-fondo"),
         gSol=document.getElementById("g-solapa"),gSom=document.getElementById("g-sombra"),dEsq=document.getElementById("esquina"),dSena=document.getElementById("sena");
   const dCalma=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let W=0,H=0,P={x:0,y:0},tam=0,anim=0,tocada=false,arr=null;
+  let W=0,H=0,P={x:0,y:0},tam=0,anim=0,tocada=false,arr=null,zEsq=0,velo="";
+  const dNeb=portada.querySelector(".nebula"),dDentro=portada.querySelector(".dentro");
   const dMide=()=>{const r=portada.getBoundingClientRect();W=r.width;H=r.height};
   const s0=()=>Math.max(42,Math.min(78,Math.min(W,H)*.085));      // lo poquito que se levanta solo
   const s1=()=>s0()*1.55;                                           // lo que se levanta si nadie la toca
@@ -682,13 +692,14 @@ const dos=n=>String(n).padStart(2,"0");
     const enP=q=>Math.abs(nx*q[0]+ny*q[1]-c)<.5;let d="M"+f(ref[0]);
     for(let i=0;i<n;i++){const a=corte[i],b=corte[(i+1)%n],A=ref[i],B=ref[(i+1)%n];let sag=0;
       if(!(enP(a)&&enP(b)))sag=(Math.abs(a[0]-W)<.5&&Math.abs(b[0]-W)<.5)?.17:(Math.abs(a[1]-H)<.5&&Math.abs(b[1]-H)<.5)?-.035:.05;
-      if(sag){const o=2*sag*Math.hypot(B[0]-A[0],B[1]-A[1]);d+=" Q"+((A[0]+B[0])/2+nx*o).toFixed(1)+","+((A[1]+B[1])/2+ny*o).toFixed(1)+" "+f(B)}else d+=" L"+f(B)}
+      if(sag){const o=2*sag*Math.min(Math.hypot(B[0]-A[0],B[1]-A[1]),Math.min(W,H)*.45);d+=" Q"+((A[0]+B[0])/2+nx*o).toFixed(1)+","+((A[1]+B[1])/2+ny*o).toFixed(1)+" "+f(B)}else d+=" L"+f(B)}
     dSolapa.setAttribute("d",n>2?d+"Z":"");
     sombraF.setAttribute("points",dPts(corte));
     gSol.setAttribute("x1",mx);gSol.setAttribute("y1",my);gSol.setAttribute("x2",P.x);gSol.setAttribute("y2",P.y);
     const ls=Math.min(L*.45,160);gSom.setAttribute("x1",mx);gSom.setAttribute("y1",my);gSom.setAttribute("x2",mx+nx*ls);gSom.setAttribute("y2",my+ny*ls);
-    const z=Math.max(96,Math.min(L*.9,260));dEsq.style.width=z+"px";dEsq.style.height=z+"px";
-    portada.style.setProperty("--velo",Math.max(0,Math.min(1,(L-s1()*1.15)/(Math.min(W,H)*.35))).toFixed(3))}
+    const z=Math.round(Math.max(96,Math.min(L*.9,260))/8)*8;if(z!==zEsq){zEsq=z;dEsq.style.width=z+"px";dEsq.style.height=z+"px"}
+    const v=Math.max(0,Math.min(1,(L-s1()*1.15)/(Math.min(W,H)*.35))).toFixed(2);
+    if(v!==velo){velo=v;dNeb.style.setProperty("--velo",v);dDentro.style.setProperty("--velo",v)}}
   const io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,sale=k=>1-Math.pow(1-k,3);
   function va(a,dur,ease=io){const id=++anim,o={...P};
     if(dCalma||dur<=0){dPinta(a);return Promise.resolve(true)}
@@ -712,8 +723,9 @@ const dos=n=>String(n).padStart(2,"0");
     if(Math.hypot(e.clientX-arr.x0,e.clientY-arr.y0)>6)arr.movio=true;if(!arr.movio)return;
     const q=dLocal(e);let x=Math.min(W-1,q.x+arr.ox),y=Math.min(H-1,q.y+arr.oy);
     const lim=(cx,cy,R)=>{const vx=x-cx,vy=y-cy,d=Math.hypot(vx,vy);if(d>R){x=cx+vx/d*R;y=cy+vy/d*R}};
-    lim(0,H,W);lim(W,0,H);dPinta({x,y})});
-  const dSuelta=e=>{if(!arr||e.pointerId!==arr.id)return;const a=arr;arr=null;
+    lim(0,H,W);lim(W,0,H);arr.q={x,y};
+    if(!arr.raf)arr.raf=requestAnimationFrame(()=>{if(!arr)return;arr.raf=0;dPinta(arr.q)})});
+  const dSuelta=e=>{if(!arr||e.pointerId!==arr.id)return;const a=arr;arr=null;if(a.raf){cancelAnimationFrame(a.raf);if(a.q)dPinta(a.q)}
     if(e.type==="pointercancel")return dReposo();
     if(!a.movio)return dAbre();
     const L=Math.hypot(W-P.x,H-P.y);(L>Math.min(W,H)*.5||P.x<W*.55)?dAbre():dReposo()};
