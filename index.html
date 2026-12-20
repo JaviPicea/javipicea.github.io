@@ -691,7 +691,7 @@ const dos=n=>String(n).padStart(2,"0");
   let ancho=0;const d=Math.min(devicePixelRatio||1,2);
   function medir(){cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ctx.setTransform(d,0,0,d,0,0);
     /* solo se sortean de nuevo si cambia el ancho (girar el teléfono); si cambia el alto, quedan donde estaban */
-    if(est.length&&Math.abs(cv.clientWidth-ancho)<2){pintar(performance.now());return}
+    if(est.length&&Math.abs(cv.clientWidth-ancho)<2){calma();pintar(performance.now());return}
     ancho=cv.clientWidth;const AW=cv.clientWidth,AH=Math.max(cv.clientHeight,screen.height||0,innerHeight)*1.15;
     const n=Math.round(AW*AH/7000);est=[];
     for(let i=0;i<n;i++)est.push({x:Math.random()*AW,y:Math.random()*AH,r:Math.random()**2*1.6+.65,
@@ -701,7 +701,11 @@ const dos=n=>String(n).padStart(2,"0");
       p:.45+Math.random()*.55,      /* cuánto titila: unas casi quietas, otras mucho */
       prox:performance.now()+Math.random()*6000,dur:450+Math.random()*800,
       c:(q=>q<.18?"#8fb4ff":q<.30?"#ffc98a":q<.36?"#ff9e80":q<.40?"#b9a0ff":"#fff")(Math.random())});
-    pintar(performance.now())}
+    calma();pintar(performance.now())}
+  /* Sobre «Portfolio» y el bloque del nombre, estrellas más pequeñas: que no desvíen la atención */
+  function calma(){const c=cv.getBoundingClientRect(),m=26,zonas=[".tapa-portada .letras",".firma"].map(q=>document.querySelector(q)).filter(Boolean).map(e=>e.getBoundingClientRect());
+    for(const s of est){if(s.r0==null)s.r0=s.r;s.r=s.r0;
+      for(const z of zonas)if(s.x>=z.left-c.left-m&&s.x<=z.right-c.left+m&&s.y>=z.top-c.top-m&&s.y<=z.bottom-c.top+m){s.r=Math.min(s.r0,.45+s.r0*.15);break}}}
   function pintar(t){ctx.clearRect(0,0,cv.width/d,cv.height/d);
     const vh=cv.clientHeight+4;
     for(const s of est){if(s.y>vh)continue;
