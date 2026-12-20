@@ -955,11 +955,11 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
     const d=Object.fromEntries(new FormData(f));if(d._honey)return;
     const enviar=f.querySelector('button[type="submit"]');enviar.disabled=true;estado.textContent="Enviando…";
     try{
-      const r=await fetch("https://formsubmit.co/ajax/javiergonzalez.jar@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      const r=await fetch("https://formsubmit.co/ajax/javipicea.diseno@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
         body:JSON.stringify({Nombre:d.nombre,Correo:d.email,Proyecto:d.proyecto,_replyto:d.email,_subject:"Nuevo proyecto desde javipicea.github.io",_template:"table"})});
       if(!r.ok)throw 0;
       f.reset();estado.textContent="¡Gracias! Te respondo pronto.";
-    }catch(_){estado.innerHTML='No se pudo enviar. Escríbeme a <a href="mailto:javiergonzalez.jar@gmail.com">javiergonzalez.jar@gmail.com</a>.'}
+    }catch(_){estado.innerHTML='No se pudo enviar. Escríbeme a <a href="mailto:javipicea.diseno@gmail.com">javipicea.diseno@gmail.com</a>.'}
     enviar.disabled=false;
   });
 })();
