@@ -66,7 +66,6 @@ img{display:block;max-width:100%}
 @property --tiron{syntax:"<length>";inherits:true;initial-value:0px}
 .portada{--base:0px;--ew:clamp(230px,27vw,400px);--c:calc(var(--base) + var(--tiron))}
 .portada.abierta{--base:260vmax;animation:none}
-.portada.abierta .esquina{cursor:pointer}
 .portada{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#000;transition:--base .45s cubic-bezier(.3,.7,.2,1)}
 .portada.abierta{transition:--base 1.4s cubic-bezier(.55,0,.2,1)}
 .nebula{position:absolute;inset:0;background:#05060d url(nebulosa.jpg) center/cover no-repeat}
@@ -101,14 +100,6 @@ img{display:block;max-width:100%}
 @keyframes arcoiris{0%{stroke:#ff3b30}16%{stroke:#ff9e80}32%{stroke:#ffd23f}48%{stroke:#5fd068}64%{stroke:#3fa9ff}80%{stroke:#a46bff}100%{stroke:#fff}}
 .firma p{margin:14px 0 0;font-family:var(--display);font-weight:300;font-size:clamp(15px,1.7vw,23px);text-transform:uppercase;color:#d8d0dc}
 .letras-sub{display:flex;justify-content:space-between}.letras-sub .esp{width:.4em}
-.esquina{all:unset;cursor:pointer;position:absolute;right:0;bottom:0;width:var(--ew);aspect-ratio:795/612;z-index:2;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .35s}
-.esquina img{display:block;width:100%;height:100%}
-.esquina:hover,.esquina:focus-visible{transform:scale(1.07)}
-.portada.abierta .esquina{opacity:0}
-.pliegue{position:absolute;right:0;bottom:0;width:var(--c);height:var(--c);z-index:2;pointer-events:none}
-.pliegue svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(-6px -4px 10px rgba(0,0,0,.55))}
-.esquina:focus-visible{outline:2px solid #ffb08f;outline-offset:-10px}
-.portada.abierta .esquina{pointer-events:none}
 @media (max-width:700px){
   .letras{width:92vw;top:clamp(70px,20vh,200px)}
   /* en el teléfono el nombre se achica para caber entero a la izquierda de la esquina */
@@ -336,24 +327,22 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
 .icono{color:var(--crema);border-color:rgba(239,232,218,.3)}
 .icono::after{background:var(--crema);color:var(--picea-oscuro)}
 
-/* la esquina se asoma al entrar y, si nadie la toca, invita a abrir */
-@keyframes latido{0%,55%,100%{transform:scale(1)}25%{transform:scale(1.1)}}
+/* ── el doblez de la portada, dibujado con código: la hoja se pliega por la esquina ── */
+/* debajo se ve la nebulosa limpia; el velo oscuro y el menú aparecen a medida que se despliega la hoja */
+.portada .nebula::before,.portada .dentro{opacity:var(--velo,0);transition:none}
+.portada.abierta{--velo:1}
+.doblez{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+#solapa{filter:url(#f-solapa)}
+.esquina{all:unset;position:absolute;right:0;bottom:0;width:110px;height:110px;z-index:3;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.esquina:active{cursor:grabbing}
+.esquina:focus-visible{outline:1px solid #ffb08f;outline-offset:-6px}
+.portada.abierta .esquina{pointer-events:none;visibility:hidden}
+.sena{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;transform:translate(-50%,-50%);font-family:var(--display);font-weight:300;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+.sena.ver{opacity:1}
+.sena i{position:relative;width:8px;height:8px;border:1px solid #fff;border-radius:50%;flex:none}
+.sena i::after{content:"";position:absolute;inset:-1px;border:1px solid #fff;border-radius:50%;animation:onda 2.4s ease-out infinite}
 @keyframes onda{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-/* al terminar de dibujarse la portada, la hoja se levanta de verdad y se vuelve a enrollar */
-.portada.asoma:not(.abierta) .esquina{opacity:0;transition:opacity .25s .1s}
-.portada.enrolla:not(.abierta) .esquina{transition:opacity .35s 1s}
-.portada.asoma:not(.abierta) .dentro{opacity:1;transition:opacity .5s .35s}
-.portada.enrolla:not(.abierta) .dentro{transition:opacity .4s}
-.portada.invita:not(.abierta) .esquina{animation:latido 2.6s ease-in-out infinite}
-.esquina .sena{position:absolute;left:58%;top:70%;display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:300;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7);opacity:0;transition:opacity .8s;pointer-events:none}
-.esquina .sena i{position:relative;width:9px;height:9px;border:1px solid #fff;border-radius:50%;flex:none}
-.esquina .sena i::after{content:"";position:absolute;inset:-1px;border:1px solid #fff;border-radius:50%;animation:onda 2.6s ease-out infinite}
-.portada.invita:not(.abierta) .sena{opacity:1}
-@media (prefers-reduced-motion:reduce){.portada .esquina,.portada.invita .esquina,.esquina .sena i::after{animation:none!important}}
-/* menú: números más grandes, en el naranja de los folios */
-.dentro a{padding-right:max(1.4em,52px)}
-.dentro a i{font-size:max(.5em,19px)!important;top:.14em;color:var(--bermellon)!important;opacity:1!important;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.7)}
-.dentro a:hover i{color:inherit!important}
+@media (prefers-reduced-motion:reduce){.sena i::after{animation:none}}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -411,13 +400,17 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
       <p aria-label="Diseño gráfico"><span aria-hidden="true" class="letras-sub"><span>D</span><span>i</span><span>s</span><span>e</span><span>ñ</span><span>o</span><span class="esp"></span><span>g</span><span>r</span><span>á</span><span>f</span><span>i</span><span>c</span><span>o</span></span></p>
     </div>
   </div>
-  <div class="pliegue" aria-hidden="true">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="pliegue" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9a959c"/><stop offset=".8" stop-color="#3d3940"/><stop offset="1" stop-color="#1d1a1f"/></linearGradient></defs>
-      <path d="M0 100C14 70 46 28 100 0C74 34 54 58 40 70C26 82 12 92 0 100Z" fill="url(#pliegue)"/>
-    </svg>
-  </div>
-  <button class="esquina" id="esquina" type="button" aria-label="Pasar la página de la portada"><img src="esquina.png" alt="" width="795" height="612"><span class="sena" aria-hidden="true"><i></i>Abrir</span></button>
+  <svg class="doblez" id="doblez" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-solapa" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5d5862"/><stop offset=".07" stop-color="#dcd8e0"/><stop offset=".22" stop-color="#f4f2f6"/><stop offset=".62" stop-color="#bcb7c1"/><stop offset="1" stop-color="#8a8590"/></linearGradient>
+      <linearGradient id="g-sombra" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <filter id="f-solapa" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="-5" dy="-4" stdDeviation="8" flood-color="#000" flood-opacity=".75"/></filter>
+    </defs>
+    <polygon id="sombra-fondo" fill="url(#g-sombra)"/>
+    <polygon id="solapa" fill="url(#g-solapa)"/>
+  </svg>
+  <button class="esquina" id="esquina" type="button" aria-label="Pasar la página de la portada (también se puede arrastrar la esquina)"></button>
+  <span class="sena" id="sena" aria-hidden="true"><i></i>Abrir</span>
 </section>
 
 <header class="pliego cabecera">
@@ -662,26 +655,75 @@ const dos=n=>String(n).padStart(2,"0");
     if(!quieto)raf=requestAnimationFrame(pintar)}
   addEventListener("resize",()=>{cancelAnimationFrame(raf);medir()});medir();
   const portada=document.getElementById("portada");
-  /* al terminar de dibujarse la portada, la hoja se levanta y se vuelve a enrollar (con JS: Safari no anima bien --base) */
-  {const sigue=()=>!portada.classList.contains("abierta")&&location.hash!=="#menu";
-   const calma=matchMedia("(prefers-reduced-motion:reduce)").matches;
-   const io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-   const suelta=()=>{portada.style.transition="";portada.style.removeProperty("--base")};
-   const mueve=(a,b,d)=>new Promise(r=>{const t0=performance.now();portada.style.transition="none";
-     (function f(t){const k=Math.min(1,(t-t0)/d);if(!sigue()){suelta();return r(false)}
-       portada.style.setProperty("--base",(a+(b-a)*io(k)).toFixed(1)+"px");k<1?requestAnimationFrame(f):r(true)})(t0)});
-   setTimeout(async()=>{if(!sigue())return;
-     if(!calma){const ew=document.getElementById("esquina").offsetWidth,vm=Math.min(innerWidth,innerHeight);
-       const pico=Math.min(Math.max(.62*vm,ew*1.75),.9*innerWidth);
-       portada.classList.add("asoma");
-       if(!await mueve(0,pico,1150))return;
-       await new Promise(r=>setTimeout(r,800));
-       portada.classList.remove("asoma");portada.classList.add("enrolla");
-       if(!await mueve(pico,0,1250))return;
-       suelta()}
-     setTimeout(()=>{portada.classList.remove("enrolla");if(sigue())portada.classList.add("invita")},3000)},5000)}
-  document.getElementById("esquina").addEventListener("click",()=>{portada.classList.add("abierta");history.replaceState(null,"","#menu");setTimeout(()=>document.querySelector(".dentro a").focus({preventScroll:true}),1400)});
-  document.getElementById("volver").addEventListener("click",()=>{portada.classList.remove("abierta");history.replaceState(null,"",location.pathname);document.getElementById("esquina").focus()});
+  /* ── Doblez de la portada ──
+     La punta de la esquina (P) se mueve; la línea de pliegue es la mediatriz entre la esquina (C) y P.
+     Lo que queda del lado de C se recorta de la tapa y se dibuja reflejado: es el dorso de la hoja. */
+  const dTapa=portada.querySelector(".tapa-portada"),dSolapa=document.getElementById("solapa"),sombraF=document.getElementById("sombra-fondo"),
+        gSol=document.getElementById("g-solapa"),gSom=document.getElementById("g-sombra"),dEsq=document.getElementById("esquina"),dSena=document.getElementById("sena");
+  const dCalma=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let W=0,H=0,P={x:0,y:0},tam=0,anim=0,tocada=false,arr=null;
+  const dMide=()=>{const r=portada.getBoundingClientRect();W=r.width;H=r.height};
+  const s0=()=>Math.max(70,Math.min(120,Math.min(W,H)*.13));      // lo poquito que se levanta solo
+  const s1=()=>s0()*2.1;                                            // lo que se levanta si nadie la toca
+  const dPunta=s=>({x:W-s,y:H-s*.86});
+  const dFin=()=>({x:-W*1.08,y:-H*1.08});                            // hoja pasada del todo
+  const dCorta=(nx,ny,c)=>{const R=[[0,0],[W,0],[W,H],[0,H]],o=[];
+    for(let i=0;i<4;i++){const a=R[i],b=R[(i+1)%4],fa=nx*a[0]+ny*a[1]-c,fb=nx*b[0]+ny*b[1]-c;
+      if(fa<=0)o.push(a);if((fa<0&&fb>0)||(fa>0&&fb<0)){const t=fa/(fa-fb);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return o};
+  const dPts=L=>L.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
+  function dPinta(q){P={x:q.x,y:q.y};
+    const dx=W-P.x,dy=H-P.y,L=Math.hypot(dx,dy);
+    if(L<1){dTapa.style.clipPath="none";dSolapa.setAttribute("points","");sombraF.setAttribute("points","");return}
+    const nx=dx/L,ny=dy/L,mx=(W+P.x)/2,my=(H+P.y)/2,c=nx*mx+ny*my;
+    const queda=dCorta(nx,ny,c),corte=dCorta(-nx,-ny,-c);
+    dTapa.style.clipPath=queda.length>2?"polygon("+queda.map(q=>q[0].toFixed(1)+"px "+q[1].toFixed(1)+"px").join(",")+")":"polygon(0 0,0 0,0 0)";
+    dSolapa.setAttribute("points",dPts(corte.map(([x,y])=>{const k=2*(nx*x+ny*y-c);return[x-k*nx,y-k*ny]})));
+    sombraF.setAttribute("points",dPts(corte));
+    gSol.setAttribute("x1",mx);gSol.setAttribute("y1",my);gSol.setAttribute("x2",P.x);gSol.setAttribute("y2",P.y);
+    const ls=Math.min(L*.45,160);gSom.setAttribute("x1",mx);gSom.setAttribute("y1",my);gSom.setAttribute("x2",mx+nx*ls);gSom.setAttribute("y2",my+ny*ls);
+    const z=Math.max(96,Math.min(L*.9,260));dEsq.style.width=z+"px";dEsq.style.height=z+"px";
+    portada.style.setProperty("--velo",Math.max(0,Math.min(1,(L-s1()*1.15)/(Math.min(W,H)*.35))).toFixed(3))}
+  const io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,sale=k=>1-Math.pow(1-k,3);
+  function va(a,dur,ease=io){const id=++anim,o={...P};
+    if(dCalma||dur<=0){dPinta(a);return Promise.resolve(true)}
+    return new Promise(r=>{const t0=performance.now();
+      (function f(t){if(id!==anim)return r(false);const k=Math.min(1,(t-t0)/dur),e=ease(k);
+        dPinta({x:o.x+(a.x-o.x)*e,y:o.y+(a.y-o.y)*e});k<1?requestAnimationFrame(f):r(true)})(t0)})}
+  const dReposo=(dur=650)=>va(dPunta(tam),dur,sale);
+  let abriendo=false;
+  async function dAbre(){tocada=true;abriendo=true;dSena.classList.remove("ver");
+    const ok=await va(dFin(),1150);abriendo=false;if(!ok)return;
+    portada.classList.add("abierta");history.replaceState(null,"","#menu");document.querySelector(".dentro a").focus({preventScroll:true})}
+  function dCierra(){portada.classList.remove("abierta");history.replaceState(null,"",location.pathname);dMide();tam=s0();
+    dPinta(dFin());va(dPunta(tam),1150).then(()=>dEsq.focus({preventScroll:true}))}
+  window.doblez={abiertaYa(){dMide();anim++;tocada=true;dSena.classList.remove("ver");dPinta(dFin());portada.classList.add("abierta")}};
+  /* arrastrar con el ratón o el dedo; un toque o un clic la abre del todo */
+  const dLocal=e=>{const r=portada.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  dEsq.addEventListener("pointerdown",e=>{if(portada.classList.contains("abierta"))return;e.preventDefault();
+    anim++;tocada=true;dSena.classList.remove("ver");const q=dLocal(e);
+    arr={id:e.pointerId,x0:e.clientX,y0:e.clientY,t0:performance.now(),ox:P.x-q.x,oy:P.y-q.y,movio:false};dEsq.setPointerCapture(e.pointerId)});
+  dEsq.addEventListener("pointermove",e=>{if(!arr||e.pointerId!==arr.id)return;
+    if(Math.hypot(e.clientX-arr.x0,e.clientY-arr.y0)>6)arr.movio=true;if(!arr.movio)return;
+    const q=dLocal(e);let x=Math.min(W-1,q.x+arr.ox),y=Math.min(H-1,q.y+arr.oy);
+    const lim=(cx,cy,R)=>{const vx=x-cx,vy=y-cy,d=Math.hypot(vx,vy);if(d>R){x=cx+vx/d*R;y=cy+vy/d*R}};
+    lim(0,H,W);lim(W,0,H);dPinta({x,y})});
+  const dSuelta=e=>{if(!arr||e.pointerId!==arr.id)return;const a=arr;arr=null;
+    if(e.type==="pointercancel")return dReposo();
+    if(!a.movio)return dAbre();
+    const L=Math.hypot(W-P.x,H-P.y);(L>Math.min(W,H)*.5||P.x<W*.55)?dAbre():dReposo()};
+  dEsq.addEventListener("pointerup",dSuelta);dEsq.addEventListener("pointercancel",dSuelta);
+  dEsq.addEventListener("click",e=>{if(e.detail===0)dAbre()});        // teclado (Intro o espacio)
+  dEsq.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!arr&&!abriendo&&!portada.classList.contains("abierta"))va(dPunta(tam+18),380,sale)});
+  dEsq.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!arr&&!abriendo&&!portada.classList.contains("abierta"))dReposo(420)});
+  addEventListener("resize",()=>{dMide();if(portada.classList.contains("abierta"))dPinta(dFin());else if(!arr){anim++;dPinta(dPunta(tam))}});
+  /* al entrar se levanta un poquito; si a los 5 s nadie la ha desplegado, un poco más y aparece «Abrir» */
+  dMide();dPinta({x:W,y:H});
+  if(location.hash!=="#menu"){
+    setTimeout(()=>{if(tocada)return;tam=s0();va(dPunta(tam),900,sale)},dCalma?0:900);
+    setTimeout(()=>{if(tocada||portada.classList.contains("abierta"))return;tam=s1();
+      va(dPunta(tam),850,sale).then(ok=>{if(!ok||tocada)return;
+        const s=tam;dSena.style.left=(W-s*.36)+"px";dSena.style.top=(H-s*.27)+"px";dSena.classList.add("ver")})},5000)}
+  document.getElementById("volver").addEventListener("click",dCierra);
 })();
 
 /* Estante */
@@ -803,7 +845,7 @@ function ir(){
     const rt=document.querySelector(".retrato");if(rt){rt.classList.remove("dibujado");if(sec==="sobre-mi")setTimeout(()=>rt.classList.add("dibujado"),250)}
   }else{
     document.body.classList.remove("leyendo");
-    if(h==="menu")document.getElementById("portada").classList.add("abierta");
+    if(h==="menu"&&!document.getElementById("portada").classList.contains("abierta"))window.doblez.abiertaYa();
     window.scrollTo(0,0);
   }
 }
