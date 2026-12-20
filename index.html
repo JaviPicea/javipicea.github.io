@@ -389,6 +389,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 .sena{font-size:12px;gap:9px}
 .sena i{width:8px;height:8px}
 @media (max-width:700px){.sena{font-size:10.5px;gap:7px}.sena i{width:7px;height:7px}}
+.linea-base{display:inline-block;width:0;height:0;vertical-align:baseline}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -455,7 +456,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
     <path id="solapa" fill="url(#g-solapa)"/>
   </svg>
   <button class="esquina" id="esquina" type="button" aria-label="Pasar la página de la portada (también se puede arrastrar la esquina)"></button>
-  <span class="sena" id="sena" aria-hidden="true"><i></i>Abrir</span>
+  <span class="sena" id="sena" aria-hidden="true"><i></i><span class="sena-t">Abrir<b class="linea-base"></b></span></span>
 </section>
 
 <header class="pliego cabecera">
@@ -759,8 +760,13 @@ const dos=n=>String(n).padStart(2,"0");
   function dCierra(){portada.classList.remove("abierta");history.replaceState(null,"",location.pathname);dMide();tam=s0();
     dPinta(dFin());va(dPunta(tam),1150).then(()=>dEsq.focus({preventScroll:true}))}
   /* «Abrir» a la izquierda de la esquina, a la misma altura que «Diseño gráfico» */
-  function colocaSena(s){const fp=portada.querySelector(".firma p").getBoundingClientRect(),pr=portada.getBoundingClientRect();
-    dSena.style.left=(W-s-16)+"px";dSena.style.top=(fp.top-pr.top+fp.height/2)+"px"}
+  /* alinea por la línea base: el pie de las letras de «Abrir» cae en la misma línea que el de «Diseño gráfico» */
+  function colocaSena(s){const pr=portada.getBoundingClientRect(),letra=portada.querySelector(".firma .letras-sub span");
+    let mb=letra.querySelector(".linea-base");if(!mb){mb=document.createElement("b");mb.className="linea-base";letra.appendChild(mb)}
+    const fp=portada.querySelector(".firma p").getBoundingClientRect();
+    dSena.style.left=(W-s-16)+"px";dSena.style.top=(fp.top-pr.top+fp.height/2)+"px";
+    const d=mb.getBoundingClientRect().top-dSena.querySelector(".linea-base").getBoundingClientRect().top;
+    dSena.style.top=(parseFloat(dSena.style.top)+d)+"px"}
   window.doblez={abiertaYa(){dMide();anim++;tocada=true;dSena.classList.remove("ver");dPinta(dFin());portada.classList.add("abierta")}};
   /* arrastrar con el ratón o el dedo; un toque o un clic la abre del todo */
   const dLocal=e=>{const r=portada.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
