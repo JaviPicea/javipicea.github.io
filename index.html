@@ -321,26 +321,26 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 @media (max-width:600px){.form-proyecto .fila{grid-template-columns:1fr}}
 
 /* ===== Tema picea: fondo verde picea y leyendas en la línea de la portada ===== */
-:root{--picea:#1e3b33;--picea-osc:#142a24;--crema:#efe8da;--crema-suave:rgba(239,232,218,.74);--crema-linea:rgba(239,232,218,.24)}
-body{background:var(--picea);color:var(--crema)}
-main,.cabecera{--tinta:var(--crema);--papel:var(--picea);--gris:#9db3a9;--linea:var(--crema-linea)}
-.cab-seccion p,.servicios p,.bio .rol,.lema-trazo span,.cab-corta p,.form-proyecto .estado{color:var(--crema-suave)}
-.nota-pie{color:var(--crema-suave);border-top-color:var(--crema-linea)}
-.pasar,.lema-trazo{border-top-color:var(--crema-linea)}
-.form-proyecto ::placeholder{color:rgba(239,232,218,.42)}
-.tapa{box-shadow:var(--hojas),0 20px 30px -14px rgba(0,0,0,.55)}
+:root{/* esquema «Picea» de Windows 95/98 */--picea-claro:#A2C8A9;--picea-oscuro:#213F21;--picea:var(--picea-claro);--picea-osc:var(--picea-oscuro);--crema:#efe8da;--tinta-p:var(--picea-oscuro);--suave-p:rgba(33,63,33,.78);--linea-p:rgba(33,63,33,.3)}
+body{background:var(--picea-claro);color:var(--tinta-p)}
+main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;--linea:var(--linea-p)}
+.cab-seccion p,.servicios p,.bio .rol,.lema-trazo span,.cab-corta p,.form-proyecto .estado{color:var(--suave-p)}
+.nota-pie{color:var(--suave-p);border-top-color:var(--linea-p)}
+.pasar,.lema-trazo{border-top-color:var(--linea-p)}
+.form-proyecto ::placeholder{color:rgba(33,63,33,.5)}
+.tapa{box-shadow:var(--hojas),0 20px 30px -14px rgba(33,63,33,.45)}
 .tira button{box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
 .retrato img{box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
 .colofon{background:var(--picea-osc);color:var(--crema)}
 .colofon .franja{color:var(--crema);--fondo:var(--picea-osc)}
-.icono{color:var(--crema);border-color:var(--crema-linea)}
-.icono::after{background:var(--crema);color:var(--picea)}
+.icono{color:var(--crema);border-color:rgba(239,232,218,.3)}
+.icono::after{background:var(--crema);color:var(--picea-oscuro)}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
 .colofon{min-height:100svh;box-sizing:border-box}
 .colofon dt,.colofon .pie,.colofon .pie *{font-family:var(--display)!important;font-weight:300;letter-spacing:.24em}
 /* leyendas: la tipografía fina y espaciada de la portada */
 .ficha h3{font-family:var(--display);font-weight:300;font-size:15px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase}
-.ficha h3 i{display:block;margin-top:3px;font-style:normal;font-weight:300;font-size:16px;letter-spacing:.01em;text-transform:none;color:var(--crema-suave)}
+.ficha h3 i{display:block;margin-top:3px;font-style:normal;font-weight:300;font-size:16px;letter-spacing:.01em;text-transform:none;color:var(--suave-p)}
 .ficha .datos{letter-spacing:.18em;font-size:12px}
 .hojear svg{stroke-width:1;stroke-linecap:round}
 .grupo figcaption b{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.16em;font-size:14.5px}
