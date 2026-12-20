@@ -970,12 +970,20 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   const btn=document.getElementById("abrir-form"),f=document.getElementById("form-proyecto");if(!btn||!f)return;
   const estado=f.querySelector(".estado");
   btn.addEventListener("click",()=>{const abierto=f.hidden;f.hidden=!abierto;btn.setAttribute("aria-expanded",abierto);if(abierto)f.querySelector("input[name=Nombre]").focus()});
-  /* envío clásico: Web3Forms recibe el formulario, me lo manda al correo y devuelve a la web con #gracias */
-  f.addEventListener("submit",e=>{
-    if(f.querySelector('[name="botcheck"]').checked){e.preventDefault();return}
-    const enviar=f.querySelector('button[type="submit"]');estado.textContent="Enviando…";setTimeout(()=>enviar.disabled=true,0);
-    /* si a los 10 s seguimos aquí (por ejemplo, en una vista previa que no deja salir), se ofrece el correo */
-    setTimeout(()=>{enviar.disabled=false;estado.innerHTML='No se pudo enviar desde aquí. Escríbeme a <a href="mailto:javipicea.diseno@gmail.com">javipicea.diseno@gmail.com</a>.'},10000);
+  /* envío sin salir de la web: Web3Forms lo recibe y me lo manda al correo; si algo falla, se ofrece el correo */
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(f.querySelector('[name="botcheck"]').checked)return;
+    const enviar=f.querySelector('button[type="submit"]');enviar.disabled=true;estado.textContent="Enviando…";
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+    try{
+      const datos=Object.fromEntries(new FormData(f));delete datos.redirect;
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(datos),signal:ctl.signal});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||j.success===false)throw 0;
+      f.reset();estado.textContent="¡Gracias! Recibí tu mensaje y te respondo pronto.";
+    }catch(_){estado.innerHTML='No se pudo enviar desde aquí. Escríbeme a <a href="mailto:javipicea.diseno@gmail.com">javipicea.diseno@gmail.com</a>.'}
+    clearTimeout(t);enviar.disabled=false;
   });
   if(location.hash==="#gracias"){f.hidden=false;btn.setAttribute("aria-expanded","true");
     estado.textContent="¡Gracias! Recibí tu mensaje y te respondo pronto.";}
