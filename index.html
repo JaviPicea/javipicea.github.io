@@ -348,6 +348,17 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
 .dentro a{padding-right:0}
 .dentro a i{position:static;display:inline-block;min-width:1.3em;margin-left:.5em;text-align:right;font-family:var(--display);font-weight:300;font-size:1em!important;line-height:inherit;letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums;color:var(--bermellon);opacity:1;transition:color .3s}
 .dentro a:hover i,.dentro a:focus-visible i{color:inherit}
+/* marco del autorretrato: un aro que se dibuja alrededor y una órbita que gira despacio */
+.retrato .marco img{box-shadow:none!important;filter:drop-shadow(0 14px 22px rgba(33,63,33,.28))}
+.retrato .aro{position:absolute;left:50%;top:49%;width:114%;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+.retrato .aro circle{fill:none;stroke:var(--tinta);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.1,.2,1)}
+.retrato .aro .aro2{stroke-dasharray:.62 .38;stroke-dashoffset:.62;opacity:.55;transition-delay:.7s}
+.retrato .aro .luna{fill:var(--bermellon);stroke:none;opacity:0;transition:opacity .6s 2.1s}
+.retrato .orbita{transform-origin:50px 50px;animation:orbita 60s linear infinite}
+@keyframes orbita{to{transform:rotate(360deg)}}
+.retrato.dibujado .aro .aro1,.retrato.dibujado .aro .aro2{stroke-dashoffset:0}
+.retrato.dibujado .aro .luna{opacity:1}
+@media (prefers-reduced-motion:reduce){.retrato .aro circle{transition:none}.retrato .orbita{animation:none}}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -495,7 +506,7 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
       </div>
     </div>
     <div class="perfil">
-      <figure class="retrato"><div class="marco"><img src="ilustraciones/retratos-ilustrados/01.jpg?v=3" alt="Autorretrato ilustrado de Javi Picea" width="1281" height="1600" loading="lazy"><i class="l l1"></i><i class="l l2"></i><i class="l l3"></i><i class="l l4"></i></div><figcaption>Autorretrato</figcaption></figure>
+      <figure class="retrato"><div class="marco"><img src="ilustraciones/retratos-ilustrados/01.png?v=5" alt="Autorretrato ilustrado de Javi Picea" width="1400" height="1427" loading="lazy"><svg class="aro" viewBox="-7 -7 114 114" aria-hidden="true"><circle class="aro1" cx="50" cy="50" r="51.6" pathLength="1" transform="rotate(-90 50 50)"/><g class="orbita"><circle class="aro2" cx="50" cy="50" r="55.5" pathLength="1" transform="rotate(-90 50 50)"/><circle class="luna" cx="50" cy="-5.5" r="1.35"/></g></svg></div><figcaption>Autorretrato</figcaption></figure>
       <div class="bio">
         <h3>Javier González <span>— Javi Picea</span></h3>
         <p class="rol">Diseñador gráfico y de comunicación visual.</p>
@@ -767,7 +778,7 @@ ILUS.forEach(g=>{
   const piezas=g.piezas||Array.from({length:g.n},(_,i)=>[g.slug,i+1]);g.n=piezas.length;
   piezas.forEach(([slug,k,nombre])=>{
     const alt=nombre||(g.proceso?(k===1?`${g.t}: boceto`:`${g.t}: pieza final`):`${g.t}, ${k} de ${g.n}`);
-    html+=`<button type="button" aria-label="Ampliar ${alt}"><img loading="lazy" src="ilustraciones/${slug}/${dos(k)}.jpg${slug==='retratos-ilustrados'?'?v=3':''}" alt="${alt}"></button>`;
+    html+=`<button type="button" aria-label="Ampliar ${alt}"><img loading="lazy" src="ilustraciones/${slug}/${dos(k)}.${slug==='retratos-ilustrados'&&k===1?'png?v=5':'jpg'}" alt="${alt}"></button>`;
     if(g.proceso&&k===1)html+='<span class="flecha">boceto<i></i>final</span>';
   });
   html+=`</div><figcaption><b>${g.t}</b><span>${g.proceso?'Proceso':g.n>1?g.n+' piezas':'1 pieza'}</span></figcaption>`;
