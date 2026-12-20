@@ -382,6 +382,9 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 .bio .rol{font-family:"Jura",var(--display);font-style:normal;font-weight:600;font-size:16.5px;letter-spacing:.04em;color:var(--tinta)}
 .metodo li{font-family:"Jura",var(--display);font-size:16px;line-height:1.55;letter-spacing:.015em}
 .metodo li b{font-family:"Jura",var(--display);font-weight:600}
+/* foco del menú (solo con teclado): una línea fina bajo el título, sin recuadro */
+.dentro a:focus{outline:none}
+.dentro a:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -746,9 +749,9 @@ const dos=n=>String(n).padStart(2,"0");
         dPinta({x:o.x+(a.x-o.x)*e,y:o.y+(a.y-o.y)*e});k<1?requestAnimationFrame(f):r(true)})(t0)})}
   const dReposo=(dur=650)=>va(dPunta(tam),dur,sale);
   let abriendo=false;
-  async function dAbre(){tocada=true;abriendo=true;dSena.classList.remove("ver");
+  async function dAbre(teclado=false){tocada=true;abriendo=true;dSena.classList.remove("ver");
     const ok=await va(dFin(),1150);abriendo=false;if(!ok)return;
-    portada.classList.add("abierta");history.replaceState(null,"","#menu");document.querySelector(".dentro a").focus({preventScroll:true})}
+    portada.classList.add("abierta");history.replaceState(null,"","#menu");if(teclado)document.querySelector(".dentro a").focus({preventScroll:true})}
   function dCierra(){portada.classList.remove("abierta");history.replaceState(null,"",location.pathname);dMide();tam=s0();
     dPinta(dFin());va(dPunta(tam),1150).then(()=>dEsq.focus({preventScroll:true}))}
   window.doblez={abiertaYa(){dMide();anim++;tocada=true;dSena.classList.remove("ver");dPinta(dFin());portada.classList.add("abierta")}};
@@ -768,7 +771,7 @@ const dos=n=>String(n).padStart(2,"0");
     if(!a.movio)return dAbre();
     const L=Math.hypot(W-P.x,H-P.y);(L>Math.min(W,H)*.5||P.x<W*.55)?dAbre():dReposo()};
   dEsq.addEventListener("pointerup",dSuelta);dEsq.addEventListener("pointercancel",dSuelta);
-  dEsq.addEventListener("click",e=>{if(e.detail===0)dAbre()});        // teclado (Intro o espacio)
+  dEsq.addEventListener("click",e=>{if(e.detail===0)dAbre(true)});        // teclado (Intro o espacio)
   dEsq.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!arr&&!abriendo&&!portada.classList.contains("abierta"))va(dPunta(tam+18),380,sale)});
   dEsq.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!arr&&!abriendo&&!portada.classList.contains("abierta"))dReposo(420)});
   addEventListener("resize",()=>{dMide();if(portada.classList.contains("abierta"))dPinta(dFin());else if(!arr){anim++;dPinta(dPunta(tam))}});
