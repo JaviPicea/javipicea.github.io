@@ -385,10 +385,10 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 /* foco del menú (solo con teclado): una línea fina bajo el título, sin recuadro */
 .dentro a:focus{outline:none}
 .dentro a:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-/* «Abrir» con el mismo tamaño que «Diseño gráfico», para que lean como una misma línea */
-.sena{font-size:clamp(15px,1.7vw,23px);gap:.6em}
-.sena i{width:.5em;height:.5em}
-@media (max-width:700px){.sena{font-size:11.5px}}
+/* «Abrir» pequeño, alineado con «Diseño gráfico» */
+.sena{font-size:12px;gap:9px}
+.sena i{width:8px;height:8px}
+@media (max-width:700px){.sena{font-size:10.5px;gap:7px}.sena i{width:7px;height:7px}}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
