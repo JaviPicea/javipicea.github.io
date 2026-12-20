@@ -392,6 +392,9 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 .sena i{width:8px;height:8px}
 @media (max-width:700px){.sena{font-size:10.5px;gap:7px}.sena i{width:7px;height:7px}}
 .linea-base{display:inline-block;width:0;height:0;vertical-align:baseline}
+/* Estrellas que tiritan sobre la nebulosa */
+.titilan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nebula .dentro{z-index:1}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -412,6 +415,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 
 <section class="portada" id="portada" aria-label="Portada">
   <div class="nebula">
+    <canvas class="titilan" id="titilan" aria-hidden="true"></canvas>
     <nav class="dentro" aria-label="Contenido">
       <a href="#revistas">Revistas <i>02</i></a>
       <a href="#cartas">Espacios <i>03</i></a>
@@ -988,6 +992,44 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   });
   if(location.hash==="#gracias"){f.hidden=false;btn.setAttribute("aria-expanded","true");
     estado.textContent="¡Gracias! Recibí tu mensaje y te respondo pronto.";}
+})();
+
+/* Estrellas que tiritan en la nebulosa */
+(function(){
+  const cv=document.getElementById("titilan");if(!cv)return;
+  const ctx=cv.getContext("2d"),neb=cv.parentElement,quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,est=[],vivo=false,raf=0;
+  const tonos=["255,255,255","214,232,255","190,240,235","255,236,214"];
+  function siembra(){
+    const d=Math.min(devicePixelRatio||1,2),r=neb.getBoundingClientRect();
+    if(Math.abs(r.width-W)<2&&est.length)return;
+    W=r.width;H=Math.max(r.height,screen.height||0,innerHeight);
+    cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.height=H+"px";ctx.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(170,Math.max(60,W*H/7000)));est=[];
+    for(let i=0;i<n;i++){const g=Math.random();
+      est.push({x:Math.random()*W,y:Math.random()*H,r:g>.93?1.5+Math.random()*.7:.45+Math.random()*.9,
+        b:.35+Math.random()*.6,v:.6+Math.random()*2.4,f:Math.random()*6.28,c:tonos[Math.random()*tonos.length|0],cruz:g>.93});}
+  }
+  function pinta(t){
+    ctx.clearRect(0,0,W,H);t=t/1000;
+    for(const e of est){
+      const tir=quieto?1:.5+.5*Math.sin(t*e.v+e.f)*(.75+.25*Math.sin(t*e.v*3.1+e.f*2));
+      const a=e.b*(.25+.75*tir);
+      ctx.fillStyle="rgba("+e.c+","+a.toFixed(3)+")";ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,6.283);ctx.fill();
+      if(e.cruz){const l=e.r*(2.5+3*tir);ctx.strokeStyle="rgba("+e.c+","+(a*.55).toFixed(3)+")";ctx.lineWidth=.6;
+        ctx.beginPath();ctx.moveTo(e.x-l,e.y);ctx.lineTo(e.x+l,e.y);ctx.moveTo(e.x,e.y-l);ctx.lineTo(e.x,e.y+l);ctx.stroke();}
+    }
+    if(vivo&&!quieto)raf=requestAnimationFrame(pinta);
+  }
+  function arranca(){if(vivo)return;vivo=true;siembra();raf=requestAnimationFrame(pinta)}
+  function para(){vivo=false;cancelAnimationFrame(raf)}
+  const por=neb.closest(".portada");let visible=true;
+  // solo tiritan con la portada abierta (mientras se arrastra el doblez quedan quietas, para no trabar el iPhone)
+  const decide=()=>{(visible&&!document.hidden&&(!por||por.classList.contains("abierta")))?arranca():(para(),siembra(),pinta(performance.now()))};
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;decide()}).observe(neb);
+  if(por)new MutationObserver(decide).observe(por,{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("visibilitychange",decide);
+  addEventListener("resize",()=>{siembra();if(!vivo)pinta(performance.now())});
 })();
 </script>
 </body>
