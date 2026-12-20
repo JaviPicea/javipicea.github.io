@@ -347,6 +347,10 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
 .esquina .sena i::after{content:"";position:absolute;inset:-1px;border:1px solid #fff;border-radius:50%;animation:onda 2.6s ease-out infinite}
 .portada.invita:not(.abierta) .sena{opacity:1}
 @media (prefers-reduced-motion:reduce){.portada .esquina,.portada.invita .esquina,.esquina .sena i::after{animation:none!important}}
+/* menú: números más grandes, en el naranja de los folios */
+.dentro a{padding-right:max(1.4em,52px)}
+.dentro a i{font-size:max(.5em,19px)!important;top:.14em;color:var(--bermellon)!important;opacity:1!important;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.dentro a:hover i{color:inherit!important}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -491,7 +495,7 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
       </div>
     </div>
     <div class="perfil">
-      <figure class="retrato"><div class="marco"><img src="ilustraciones/retratos-ilustrados/01.jpg?v=2" alt="Autorretrato ilustrado de Javi Picea" width="1281" height="1600" loading="lazy"><i class="l l1"></i><i class="l l2"></i><i class="l l3"></i><i class="l l4"></i></div><figcaption>Autorretrato</figcaption></figure>
+      <figure class="retrato"><div class="marco"><img src="ilustraciones/retratos-ilustrados/01.jpg?v=3" alt="Autorretrato ilustrado de Javi Picea" width="1281" height="1600" loading="lazy"><i class="l l1"></i><i class="l l2"></i><i class="l l3"></i><i class="l l4"></i></div><figcaption>Autorretrato</figcaption></figure>
       <div class="bio">
         <h3>Javier González <span>— Javi Picea</span></h3>
         <p class="rol">Diseñador gráfico y de comunicación visual.</p>
@@ -684,7 +688,7 @@ ILUS.forEach(g=>{
   const piezas=g.piezas||Array.from({length:g.n},(_,i)=>[g.slug,i+1]);g.n=piezas.length;
   piezas.forEach(([slug,k,nombre])=>{
     const alt=nombre||(g.proceso?(k===1?`${g.t}: boceto`:`${g.t}: pieza final`):`${g.t}, ${k} de ${g.n}`);
-    html+=`<button type="button" aria-label="Ampliar ${alt}"><img loading="lazy" src="ilustraciones/${slug}/${dos(k)}.jpg${slug==='retratos-ilustrados'?'?v=2':''}" alt="${alt}"></button>`;
+    html+=`<button type="button" aria-label="Ampliar ${alt}"><img loading="lazy" src="ilustraciones/${slug}/${dos(k)}.jpg${slug==='retratos-ilustrados'?'?v=3':''}" alt="${alt}"></button>`;
     if(g.proceso&&k===1)html+='<span class="flecha">boceto<i></i>final</span>';
   });
   html+=`</div><figcaption><b>${g.t}</b><span>${g.proceso?'Proceso':g.n>1?g.n+' piezas':'1 pieza'}</span></figcaption>`;
