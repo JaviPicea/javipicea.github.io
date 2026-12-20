@@ -18,6 +18,8 @@
 @font-face{font-family:"Serif4";src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Serif4";src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Serif4";src:url(fonts/source-serif-4-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Jura";src:url(fonts/jura-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jura";src:url(fonts/jura-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Plex";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 
@@ -371,6 +373,11 @@ sup.marca.llamada{margin:0 0 0 .35em;vertical-align:.55em}
 sup.marca.llamada svg{width:.5em;height:.5em}
 .nota-pie sup.marca{vertical-align:.18em;margin-right:.55em}
 .nota-pie sup.marca svg{width:.7em;height:.7em}
+/* notas de los trabajos en Jura: letra técnica, de pantalla de nave */
+.nota-pie{font-family:"Jura",var(--display);font-style:normal;font-weight:400;font-size:15px;line-height:1.65;letter-spacing:.015em}
+.nota-pie strong{font-family:"Jura",var(--display);font-weight:600;font-style:normal;font-size:1.12em;letter-spacing:.01em}
+.nota-pie em,.nota-grupo strong em{font-style:oblique 8deg}
+.nota-grupo{font-size:14.5px}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
