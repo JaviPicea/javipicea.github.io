@@ -319,6 +319,34 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .llamada-accion{cursor:pointer;background:none}
 .llamada-accion[aria-expanded="true"]{background:var(--tinta);color:var(--papel)}
 @media (max-width:600px){.form-proyecto .fila{grid-template-columns:1fr}}
+
+/* ===== Tema picea: fondo verde picea y leyendas en la línea de la portada ===== */
+:root{--picea:#1e3b33;--picea-osc:#142a24;--crema:#efe8da;--crema-suave:rgba(239,232,218,.74);--crema-linea:rgba(239,232,218,.24)}
+body{background:var(--picea);color:var(--crema)}
+main,.cabecera{--tinta:var(--crema);--papel:var(--picea);--gris:#9db3a9;--linea:var(--crema-linea)}
+.cab-seccion p,.servicios p,.bio .rol,.lema-trazo span,.cab-corta p,.form-proyecto .estado{color:var(--crema-suave)}
+.nota-pie{color:var(--crema-suave);border-top-color:var(--crema-linea)}
+.pasar,.lema-trazo{border-top-color:var(--crema-linea)}
+.form-proyecto ::placeholder{color:rgba(239,232,218,.42)}
+.tapa{box-shadow:var(--hojas),0 20px 30px -14px rgba(0,0,0,.55)}
+.tira button{box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.retrato img{box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.colofon{background:var(--picea-osc);color:var(--crema)}
+.colofon .franja{color:var(--crema);--fondo:var(--picea-osc)}
+.icono{color:var(--crema);border-color:var(--crema-linea)}
+.icono::after{background:var(--crema);color:var(--picea)}
+/* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
+.colofon{min-height:100svh;box-sizing:border-box}
+.colofon dt,.colofon .pie,.colofon .pie *{font-family:var(--display)!important;font-weight:300;letter-spacing:.24em}
+/* leyendas: la tipografía fina y espaciada de la portada */
+.ficha h3{font-family:var(--display);font-weight:300;font-size:15px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase}
+.ficha h3 i{display:block;margin-top:3px;font-style:normal;font-weight:300;font-size:16px;letter-spacing:.01em;text-transform:none;color:var(--crema-suave)}
+.ficha .datos{letter-spacing:.18em;font-size:12px}
+.hojear svg{stroke-width:1;stroke-linecap:round}
+.grupo figcaption b{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.16em;font-size:14.5px}
+.grupo figcaption span{letter-spacing:.18em;font-size:12px}
+.proceso .flecha{font-family:var(--display);font-weight:300;letter-spacing:.3em;font-size:11px;display:flex;align-items:center;gap:10px}
+.proceso .flecha i{display:block;width:1px;height:34px;background:currentColor}
 </style>
 </head>
 <body>
@@ -627,7 +655,7 @@ REVISTAS.forEach(r=>{
   b.style.setProperty("--grosor",g+"px");b.style.setProperty("--hojas",hojas.join(","));b.style.setProperty("--ar",`${r.w}/${r.h}`);
   b.setAttribute("aria-label",`Hojear ${r.t}, ${r.s}, ${r.p} páginas`);
   b.innerHTML=`<div class="libro"><div class="tapa"><img loading="lazy" src="revistas/${r.slug}/portada.jpg" alt="Portada de ${r.t}, ${r.s}" width="${r.w}" height="${r.h}"></div></div>
-   <div class="ficha"><span class="n">${dos(i)}</span><h3>${r.t}${r.t==="Defensoras"?'<sup class="llamada">†</sup>':""} <i>· ${r.s}</i></h3><div class="datos"><span>${r.p} págs.</span><span class="hojear" aria-hidden="true"><svg viewBox="0 0 24 14" width="22" height="13"><path d="M1.5 7C4.5 2.6 8 1 12 1s7.5 1.6 10.5 6C19.5 11.4 16 13 12 13S4.5 11.4 1.5 7Z"/><circle cx="12" cy="7" r="3.1"/><circle class="pupila" cx="12" cy="7" r="1.1"/></svg></span></div></div>`;
+   <div class="ficha"><span class="n">${dos(i)}</span><h3>${r.t}${r.t==="Defensoras"?'<sup class="llamada">†</sup>':""} <i>${r.s}</i></h3><div class="datos"><span>${r.p} págs.</span><span class="hojear" aria-hidden="true"><svg viewBox="0 0 44 14" width="40" height="13"><path d="M0 7H9M35 7H44M9 7Q22-2 35 7Q22 16 9 7"/><circle cx="22" cy="7" r="3.4"/><circle class="pupila" cx="22" cy="7" r="1.2"/></svg></span></div></div>`;
   b.dataset.slug=r.slug;b.addEventListener("click",()=>abrir(r,b));
   estantes[sec].appendChild(b);
 });
@@ -641,7 +669,7 @@ ILUS.forEach(g=>{
   piezas.forEach(([slug,k,nombre])=>{
     const alt=nombre||(g.proceso?(k===1?`${g.t}: boceto`:`${g.t}: pieza final`):`${g.t}, ${k} de ${g.n}`);
     html+=`<button type="button" aria-label="Ampliar ${alt}"><img loading="lazy" src="ilustraciones/${slug}/${dos(k)}.jpg" alt="${alt}"></button>`;
-    if(g.proceso&&k===1)html+='<span class="flecha">boceto → final</span>';
+    if(g.proceso&&k===1)html+='<span class="flecha">boceto<i></i>final</span>';
   });
   html+=`</div><figcaption><b>${g.t}</b><span>${g.proceso?'Proceso':g.n>1?g.n+' piezas':'1 pieza'}</span></figcaption>`;
   if(g.nota)html+=`<p class="nota-pie nota-grupo"><sup>*</sup>${g.nota}</p>`;
