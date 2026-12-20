@@ -550,12 +550,16 @@ sup.marca.llamada svg{width:.5em;height:.5em}
     </div>
     <p class="lema-trazo"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M3 34C12 30 16 8 27 9s5 23 15 21 10-19 15-22"/></svg><span>Del boceto a mano<br>a la pieza terminada</span></p>
     <button class="llamada-accion" id="abrir-form" type="button" aria-expanded="false" aria-controls="form-proyecto">Cuéntame tu proyecto</button>
-    <form class="form-proyecto" id="form-proyecto" hidden>
+    <form class="form-proyecto" id="form-proyecto" action="https://formsubmit.co/javipicea.diseno@gmail.com" method="POST" hidden>
+      <input type="hidden" name="_subject" value="Nuevo proyecto desde javipicea.github.io">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://javipicea.github.io/#gracias">
       <div class="fila">
-        <label>Nombre<input name="nombre" type="text" autocomplete="name" required></label>
+        <label>Nombre<input name="Nombre" type="text" autocomplete="name" required></label>
         <label>Correo<input name="email" type="email" autocomplete="email" required></label>
       </div>
-      <label>Tu proyecto<textarea name="proyecto" rows="4" required placeholder="Qué quieres hacer, para quién y para cuándo."></textarea></label>
+      <label>Tu proyecto<textarea name="Proyecto" rows="4" required placeholder="Qué quieres hacer, para quién y para cuándo."></textarea></label>
       <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="acciones"><button type="submit" class="llamada-accion">Enviar</button><p class="estado" role="status"></p></div>
     </form>
@@ -884,7 +888,7 @@ document.addEventListener("keydown",e=>{
 let t;addEventListener("resize",()=>{if(!lector.classList.contains("abierto"))return;clearTimeout(t);t=setTimeout(()=>{const i=flip?flip.getCurrentPageIndex():0;montar(actual);flip.on("init",()=>{flip.turnToPage(i);contar()})},250)});
 /* Páginas: solo se ve la sección elegida desde el menú */
 const PAGS=["revistas","cartas","ilustracion","sobre-mi","servicios","colofon"];
-function seccionDe(h){if(PAGS.includes(h))return h;const r=REVISTAS.find(x=>x.slug===h);return r?(r.sec==="locales"?"cartas":"revistas"):null}
+function seccionDe(h){if(PAGS.includes(h))return h;if(h==="gracias")return "sobre-mi";const r=REVISTAS.find(x=>x.slug===h);return r?(r.sec==="locales"?"cartas":"revistas"):null}
 function ir(){
   const h=decodeURIComponent(location.hash.slice(1)),sec=seccionDe(h);
   /* si el teléfono quedó ampliado (doble toque o pellizco), vuelve al tamaño normal al cambiar de página */
@@ -949,19 +953,14 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
 (function(){
   const btn=document.getElementById("abrir-form"),f=document.getElementById("form-proyecto");if(!btn||!f)return;
   const estado=f.querySelector(".estado");
-  btn.addEventListener("click",()=>{const abierto=f.hidden;f.hidden=!abierto;btn.setAttribute("aria-expanded",abierto);if(abierto)f.querySelector("input").focus()});
-  f.addEventListener("submit",async e=>{
-    e.preventDefault();
-    const d=Object.fromEntries(new FormData(f));if(d._honey)return;
-    const enviar=f.querySelector('button[type="submit"]');enviar.disabled=true;estado.textContent="Enviando…";
-    try{
-      const r=await fetch("https://formsubmit.co/ajax/javipicea.diseno@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-        body:JSON.stringify({Nombre:d.nombre,Correo:d.email,Proyecto:d.proyecto,_replyto:d.email,_subject:"Nuevo proyecto desde javipicea.github.io",_template:"table"})});
-      if(!r.ok)throw 0;
-      f.reset();estado.textContent="¡Gracias! Te respondo pronto.";
-    }catch(_){estado.innerHTML='No se pudo enviar. Escríbeme a <a href="mailto:javipicea.diseno@gmail.com">javipicea.diseno@gmail.com</a>.'}
-    enviar.disabled=false;
+  btn.addEventListener("click",()=>{const abierto=f.hidden;f.hidden=!abierto;btn.setAttribute("aria-expanded",abierto);if(abierto)f.querySelector("input[name=Nombre]").focus()});
+  /* envío clásico: FormSubmit recibe el formulario y devuelve a la web con #gracias */
+  f.addEventListener("submit",e=>{
+    if(f.querySelector('[name="_honey"]').value){e.preventDefault();return}
+    const enviar=f.querySelector('button[type="submit"]');estado.textContent="Enviando…";setTimeout(()=>enviar.disabled=true,0);
   });
+  if(location.hash==="#gracias"){f.hidden=false;btn.setAttribute("aria-expanded","true");
+    estado.textContent="¡Gracias! Recibí tu mensaje y te respondo pronto.";}
 })();
 </script>
 </body>
