@@ -385,6 +385,10 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 /* foco del menú (solo con teclado): una línea fina bajo el título, sin recuadro */
 .dentro a:focus{outline:none}
 .dentro a:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* «Abrir» con el mismo tamaño que «Diseño gráfico», para que lean como una misma línea */
+.sena{font-size:clamp(15px,1.7vw,23px);gap:.6em}
+.sena i{width:.5em;height:.5em}
+@media (max-width:700px){.sena{font-size:11.5px}}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -754,6 +758,9 @@ const dos=n=>String(n).padStart(2,"0");
     portada.classList.add("abierta");history.replaceState(null,"","#menu");if(teclado)document.querySelector(".dentro a").focus({preventScroll:true})}
   function dCierra(){portada.classList.remove("abierta");history.replaceState(null,"",location.pathname);dMide();tam=s0();
     dPinta(dFin());va(dPunta(tam),1150).then(()=>dEsq.focus({preventScroll:true}))}
+  /* «Abrir» a la izquierda de la esquina, a la misma altura que «Diseño gráfico» */
+  function colocaSena(s){const fp=portada.querySelector(".firma p").getBoundingClientRect(),pr=portada.getBoundingClientRect();
+    dSena.style.left=(W-s-16)+"px";dSena.style.top=(fp.top-pr.top+fp.height/2)+"px"}
   window.doblez={abiertaYa(){dMide();anim++;tocada=true;dSena.classList.remove("ver");dPinta(dFin());portada.classList.add("abierta")}};
   /* arrastrar con el ratón o el dedo; un toque o un clic la abre del todo */
   const dLocal=e=>{const r=portada.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
@@ -774,14 +781,14 @@ const dos=n=>String(n).padStart(2,"0");
   dEsq.addEventListener("click",e=>{if(e.detail===0)dAbre(true)});        // teclado (Intro o espacio)
   dEsq.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!arr&&!abriendo&&!portada.classList.contains("abierta"))va(dPunta(tam+18),380,sale)});
   dEsq.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!arr&&!abriendo&&!portada.classList.contains("abierta"))dReposo(420)});
-  addEventListener("resize",()=>{dMide();if(portada.classList.contains("abierta"))dPinta(dFin());else if(!arr){anim++;dPinta(dPunta(tam))}});
+  addEventListener("resize",()=>{dMide();if(dSena.classList.contains("ver"))colocaSena(tam);if(portada.classList.contains("abierta"))dPinta(dFin());else if(!arr){anim++;dPinta(dPunta(tam))}});
   /* al entrar se levanta un poquito; si a los 5 s nadie la ha desplegado, un poco más y aparece «Abrir» */
   dMide();dPinta({x:W,y:H});
   if(location.hash!=="#menu"){
     setTimeout(()=>{if(tocada)return;tam=s0();va(dPunta(tam),900,sale)},dCalma?0:900);
     setTimeout(()=>{if(tocada||portada.classList.contains("abierta"))return;tam=s1();
       va(dPunta(tam),850,sale).then(ok=>{if(!ok||tocada)return;
-        const s=tam;dSena.style.left=(W-s-16)+"px";dSena.style.top=(H-s*.32)+"px";dSena.classList.add("ver")})},5000)}
+        const s=tam;colocaSena(s);dSena.classList.add("ver")})},5000)}
   document.getElementById("volver").addEventListener("click",dCierra);
 })();
 
