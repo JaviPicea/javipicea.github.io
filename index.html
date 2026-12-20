@@ -337,10 +337,13 @@ main,.cabecera{--tinta:var(--tinta-p);--papel:var(--picea-claro);--gris:#3f6247;
 .icono::after{background:var(--crema);color:var(--picea-oscuro)}
 
 /* la esquina se asoma al entrar y, si nadie la toca, invita a abrir */
-@keyframes asoma{0%{transform:scale(1.75)}100%{transform:scale(1)}}
 @keyframes latido{0%,55%,100%{transform:scale(1)}25%{transform:scale(1.1)}}
 @keyframes onda{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-.portada:not(.abierta) .esquina{animation:asoma 1.3s .5s cubic-bezier(.6,0,.2,1) backwards}
+/* al terminar de dibujarse la portada, la hoja se levanta de verdad y se vuelve a enrollar */
+.portada.asoma:not(.abierta) .esquina{opacity:0;transition:opacity .25s .1s}
+.portada.enrolla:not(.abierta) .esquina{transition:opacity .35s 1s}
+.portada.asoma:not(.abierta) .dentro{opacity:1;transition:opacity .5s .35s}
+.portada.enrolla:not(.abierta) .dentro{transition:opacity .4s}
 .portada.invita:not(.abierta) .esquina{animation:latido 2.6s ease-in-out infinite}
 .esquina .sena{position:absolute;left:58%;top:70%;display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:300;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7);opacity:0;transition:opacity .8s;pointer-events:none}
 .esquina .sena i{position:relative;width:9px;height:9px;border:1px solid #fff;border-radius:50%;flex:none}
@@ -659,8 +662,24 @@ const dos=n=>String(n).padStart(2,"0");
     if(!quieto)raf=requestAnimationFrame(pintar)}
   addEventListener("resize",()=>{cancelAnimationFrame(raf);medir()});medir();
   const portada=document.getElementById("portada");
-  /* si a los 3 s de enrollarse nadie ha abierto la portada, la esquina invita */
-  setTimeout(()=>{if(!portada.classList.contains("abierta"))portada.classList.add("invita")},4800);
+  /* al terminar de dibujarse la portada, la hoja se levanta y se vuelve a enrollar (con JS: Safari no anima bien --base) */
+  {const sigue=()=>!portada.classList.contains("abierta")&&location.hash!=="#menu";
+   const calma=matchMedia("(prefers-reduced-motion:reduce)").matches;
+   const io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+   const suelta=()=>{portada.style.transition="";portada.style.removeProperty("--base")};
+   const mueve=(a,b,d)=>new Promise(r=>{const t0=performance.now();portada.style.transition="none";
+     (function f(t){const k=Math.min(1,(t-t0)/d);if(!sigue()){suelta();return r(false)}
+       portada.style.setProperty("--base",(a+(b-a)*io(k)).toFixed(1)+"px");k<1?requestAnimationFrame(f):r(true)})(t0)});
+   setTimeout(async()=>{if(!sigue())return;
+     if(!calma){const ew=document.getElementById("esquina").offsetWidth,vm=Math.min(innerWidth,innerHeight);
+       const pico=Math.min(Math.max(.62*vm,ew*1.75),.9*innerWidth);
+       portada.classList.add("asoma");
+       if(!await mueve(0,pico,1150))return;
+       await new Promise(r=>setTimeout(r,800));
+       portada.classList.remove("asoma");portada.classList.add("enrolla");
+       if(!await mueve(pico,0,1250))return;
+       suelta()}
+     setTimeout(()=>{portada.classList.remove("enrolla");if(sigue())portada.classList.add("invita")},3000)},5000)}
   document.getElementById("esquina").addEventListener("click",()=>{portada.classList.add("abierta");history.replaceState(null,"","#menu");setTimeout(()=>document.querySelector(".dentro a").focus({preventScroll:true}),1400)});
   document.getElementById("volver").addEventListener("click",()=>{portada.classList.remove("abierta");history.replaceState(null,"",location.pathname);document.getElementById("esquina").focus()});
 })();
