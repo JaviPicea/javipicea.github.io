@@ -974,6 +974,8 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   f.addEventListener("submit",e=>{
     if(f.querySelector('[name="botcheck"]').checked){e.preventDefault();return}
     const enviar=f.querySelector('button[type="submit"]');estado.textContent="Enviando…";setTimeout(()=>enviar.disabled=true,0);
+    /* si a los 10 s seguimos aquí (por ejemplo, en una vista previa que no deja salir), se ofrece el correo */
+    setTimeout(()=>{enviar.disabled=false;estado.innerHTML='No se pudo enviar desde aquí. Escríbeme a <a href="mailto:javipicea.diseno@gmail.com">javipicea.diseno@gmail.com</a>.'},10000);
   });
   if(location.hash==="#gracias"){f.hidden=false;btn.setAttribute("aria-expanded","true");
     estado.textContent="¡Gracias! Recibí tu mensaje y te respondo pronto.";}
