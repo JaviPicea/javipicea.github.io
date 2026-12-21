@@ -418,7 +418,8 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 .colofon .creditos dd{max-width:22em}
 @media (min-width:861px){.colofon .iconos{min-height:460px}}
 @media (max-width:760px){.colofon .iconos{min-height:280px}}
-@media (max-width:860px){.colofon .pliego{grid-template-rows:auto auto auto auto 1fr auto}}  /* en una columna, el espacio libre va al agujero negro, no entre los textos */
+@media (max-width:860px){.colofon .pliego{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr auto;column-gap:clamp(20px,5vw,48px)}.colofon h2{grid-column:1/-1}}
+@media (max-width:520px){.colofon .pliego{grid-template-columns:1fr;grid-template-rows:auto auto auto auto 1fr auto}}  /* en una columna, el espacio libre va al agujero negro, no entre los textos */
 /* Agujero negro tipo Gargantúa: disco de acreción y su imagen curvada por la gravedad */
 .hoyo .h-halo{animation:h-respira 5s ease-in-out infinite alternate;transform-origin:center}
 .hoyo .h-anillo{animation:h-titila 3.2s ease-in-out infinite alternate}
@@ -435,12 +436,12 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 /* Colofón: los títulos se colorean al pasar el ratón, con la paleta que parte del verde picea */
 .colofon h2,.colofon dt{transition:color .3s}
 .colofon h2:hover{color:#A2C8A9}
-.colofon dl:not(.creditos) dt:nth-of-type(1){--tc:#13A89E}.colofon dl:not(.creditos) dt:nth-of-type(2){--tc:#E86A8C}
-.colofon .creditos dt:nth-of-type(1){--tc:#FB3A0E}.colofon .creditos dt:nth-of-type(2){--tc:#A2C8A9}.colofon .creditos dt:nth-of-type(3){--tc:#13A89E}.colofon .creditos dt:nth-of-type(4){--tc:#E86A8C}
+.colofon dl:not(.creditos) dt:nth-of-type(1){--tc:#13A89E}.colofon dl:not(.creditos) dt:nth-of-type(2){--tc:#E86A8C}.colofon dl:not(.creditos) dt:nth-of-type(3){--tc:#A2C8A9}
+.colofon .creditos dt:nth-of-type(1){--tc:#FB3A0E}.colofon .creditos dt:nth-of-type(2){--tc:#E86A8C}.colofon .creditos dt:nth-of-type(3){--tc:#13A89E}.colofon .creditos dt:nth-of-type(4){--tc:#E86A8C}
 .colofon dt:hover,.colofon dt:has(+dd:hover){color:var(--tc)}
 /* Agujero negro: visualización de la NASA (Goddard / J. Schnittman) en vídeo, fundida con el negro */
-.colofon .hoyo-video{position:absolute;left:50%;top:50%;width:var(--hoyo,320px);height:auto;transform:translate(-50%,-52%);z-index:2;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);animation:h-brillo 6s ease-in-out infinite alternate}
-.colofon .hoyo-luz{position:absolute;left:50%;top:50%;width:calc(var(--hoyo,320px)*.9);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,140,60,.22),rgba(217,83,28,.08) 45%,transparent 70%);z-index:0;pointer-events:none;animation:h-respira 5s ease-in-out infinite alternate}
+.colofon .hoyo-video{position:absolute;left:50%;top:44%;width:var(--hoyo,320px);height:auto;transform:translate(-50%,-52%);z-index:2;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);animation:h-brillo 6s ease-in-out infinite alternate}
+.colofon .hoyo-luz{position:absolute;left:50%;top:44%;width:calc(var(--hoyo,320px)*.9);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,140,60,.22),rgba(217,83,28,.08) 45%,transparent 70%);z-index:0;pointer-events:none;animation:h-respira 5s ease-in-out infinite alternate}
 @keyframes h-brillo{from{filter:brightness(.92) saturate(1)}to{filter:brightness(1.12) saturate(1.08)}}
 @keyframes h-respira{from{opacity:.7;transform:translate(-50%,-50%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.colofon .hoyo-video,.colofon .hoyo-luz{animation:none}}
@@ -660,12 +661,12 @@ sup.marca.llamada svg{width:.5em;height:.5em}
     <dl>
       <dt>Maquetación e ilustración</dt><dd>Javi Picea</dd>
       <dt>Desde</dt><dd>Alicante, España</dd>
+      <dt>Edición</dt><dd>Diciembre de 2026</dd>
     </dl>
     <dl class="creditos">
       <dt>Tipografías</dt><dd>Jost, Source Serif 4, IBM Plex Mono y Jura</dd>
       <dt>Colores</dt><dd>Picea, carmín y turquesa, tomados de la camisa del autorretrato</dd>
       <dt>Agujero negro</dt><dd>Visualización: <a href="https://svs.gsfc.nasa.gov/13326/" target="_blank" rel="noopener">NASA’s Goddard Space Flight Center / Jeremy Schnittman</a></dd>
-      <dt>Edición</dt><dd>Diciembre de 2026</dd>
     </dl>
     <div class="iconos" id="orbita-redes" aria-label="Redes sociales">
         <div class="hoyo-luz" aria-hidden="true"></div><video class="hoyo-video" muted loop playsinline preload="none" poster="video/agujero-negro.jpg" aria-hidden="true" data-src="video/agujero-negro.mp4"></video>
@@ -1104,10 +1105,10 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   const ic=[...dd.querySelectorAll(".icono")],N=ic.length,quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DUR=4200,VUELTAS=2.2;let t0=0,hecho=false,giro=Math.floor(Math.random()*5),animando=false;
   function coloca(p){
-    const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h/2,a=Math.max(120,Math.min(w/2-36,h*.95,320)),b=a*.4;dd.style.setProperty("--hoyo",Math.round(a*2.75)+"px");dd.style.setProperty("--tam",Math.round(Math.max(32,Math.min(46,a*.135)))+"px");
+    const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h*.44,a=Math.max(120,Math.min(w/2-36,h*.95,320)),b=a*.4;dd.style.setProperty("--hoyo",Math.round(a*2.75)+"px");dd.style.setProperty("--tam",Math.round(Math.max(32,Math.min(46,a*.135)))+"px");
     const e=1-Math.pow(1-p,3),gira=(1-e)*VUELTAS*6.2832,r=1+1.1*(1-e);
     // destino final: WhatsApp delante, abajo; las demás a los costados del agujero
-    const tamF=Math.max(32,Math.min(46,a*.135)),abajo=Math.min(a*.66,h/2-tamF*.75-8);
+    const tamF=Math.max(32,Math.min(46,a*.135)),abajo=Math.min(a*.7,h*.5-tamF*.75-8);
     const fin=[[0,abajo,1.25],[-a*1.06,a*.2,1],[-a*.8,-a*.33,.8],[a*.8,-a*.33,.8],[a*1.06,a*.2,1]];  // [x, y, tamaño]: arriba, pegadas al arco y más pequeñas; WhatsApp más abajo y más grande, por perspectiva
     const k=p<.72?0:(q=>q*q*(3-2*q))((p-.72)/.28);   // de la órbita a su sitio, suave
     ic.forEach((el,i)=>{
