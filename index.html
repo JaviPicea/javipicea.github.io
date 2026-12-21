@@ -1109,7 +1109,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
     const e=1-Math.pow(1-p,3),gira=(1-e)*VUELTAS*6.2832,r=1+1.1*(1-e);
     // destino final: WhatsApp delante, abajo; las demás a los costados del agujero
     const tamF=Math.max(32,Math.min(46,a*.135)),abajo=Math.min(a*.7,h*.5-tamF*.75-8);
-    const fin=[[0,abajo,1.25],[-a*1.06,a*.2,1],[-a*.8,-a*.33,.8],[a*.8,-a*.33,.8],[a*1.06,a*.2,1]];  // [x, y, tamaño]: arriba, pegadas al arco y más pequeñas; WhatsApp más abajo y más grande, por perspectiva
+    const fin=[[0,abajo,1.25],[-a*1.06,a*.2,1],[-a*.71,-a*.3,.8],[a*.71,-a*.3,.8],[a*1.06,a*.2,1]];  // [x, y, tamaño]: arriba, pegadas al arco y más pequeñas; WhatsApp más abajo y más grande, por perspectiva
     const k=p<.72?0:(q=>q*q*(3-2*q))((p-.72)/.28);   // de la órbita a su sitio, suave
     ic.forEach((el,i)=>{
       const j=(i+giro)%N, th=Math.PI/2+j*6.2832/N-gira, ox=cx+a*r*Math.cos(th), oy=cy+b*r*Math.sin(th), z=Math.sin(th);
