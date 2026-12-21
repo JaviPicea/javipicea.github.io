@@ -407,9 +407,16 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 /* Carmín (#990033, el rojo de las chapetas de la camisa del autorretrato) */
 .franja b,.folio,.ficha .n,.servicios .sn,.metodo li i,.pasar b{color:var(--bermellon)!important}
 .colofon,.lector{--bermellon:#e86a8c}   /* carmín claro sobre fondos oscuros */
-.colofon .iconos .icono{width:38px;height:38px}
+.colofon .iconos .icono{width:var(--tam,38px);height:var(--tam,38px)}
 .colofon .iconos .icono::after{display:none}
-.colofon .iconos .icono svg{width:19px!important;height:19px!important}
+.colofon .iconos .icono svg{width:calc(var(--tam,38px)*.5)!important;height:calc(var(--tam,38px)*.5)!important}
+/* Colofón a pantalla completa: créditos arriba, agujero negro en el centro, pie abajo */
+.colofon{display:flex;flex-direction:column}
+.colofon .pliego{flex:1;width:100%;box-sizing:border-box;grid-template-rows:auto auto 1fr auto;align-content:stretch}
+.colofon .iconos{grid-column:1/-1;max-width:none!important;height:auto!important;min-height:300px;margin:0!important}
+.colofon .hoyo{width:var(--hoyo,190px)!important;height:calc(var(--hoyo,190px)*.625)!important}
+.colofon .creditos dd{max-width:22em}
+@media (max-width:760px){.colofon .iconos{min-height:280px}}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -626,8 +633,12 @@ sup.marca.llamada svg{width:.5em;height:.5em}
       <dt>Maquetación e ilustración</dt><dd>Javi Picea</dd>
       <dt>Desde</dt><dd>Alicante, España</dd>
     </dl>
-    <dl>
-      <dd class="iconos" id="orbita-redes">
+    <dl class="creditos">
+      <dt>Tipografías</dt><dd>Jost, Source Serif 4, IBM Plex Mono y Jura</dd>
+      <dt>Colores</dt><dd>Picea, carmín y turquesa, tomados de la camisa del autorretrato</dd>
+      <dt>Edición</dt><dd>Diciembre de 2026</dd>
+    </dl>
+    <div class="iconos" id="orbita-redes" aria-label="Redes sociales">
         <svg class="hoyo hoyo-atras" viewBox="-80 -50 160 100" aria-hidden="true"><defs><radialGradient id="h-luz"><stop offset=".42" stop-color="#EFE8DA" stop-opacity=".3"/><stop offset="1" stop-color="#EFE8DA" stop-opacity="0"/></radialGradient></defs><circle r="40" fill="url(#h-luz)"/><circle r="19.5" fill="none" stroke="#EFE8DA" stroke-opacity=".55" stroke-width=".8"/></svg>
         <svg class="hoyo hoyo-delante" viewBox="-80 -50 160 100" aria-hidden="true"><circle r="18" fill="#000"/></svg>
         <a class="icono" href="https://wa.me/34633797979?text=Hola%20Javi%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-dato="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.7 21.4l4.8-1.3A9.3 9.3 0 1 0 12 2.6zM8.6 7.3c.3-.4.6-.4.9-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.9-.2 1.7-.3.8-1.7 1.5-2.3 1.5-.6.1-1.3.2-4.1-1-2.6-1.1-4.2-3.6-4.3-3.8-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-2 1-2.3z"/></svg></a>
@@ -635,8 +646,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
         <a class="icono pronto" data-red="youtube" role="link" aria-disabled="true" tabindex="0" aria-label="YouTube (próximamente)" data-dato="YouTube · próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 5.5h12a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4zM10 9v6l5.2-3z"/></svg></a>
         <a class="icono pronto" data-red="x" role="link" aria-disabled="true" tabindex="0" aria-label="X (próximamente)" data-dato="X · próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3.6 3.8h5.1l11.7 16.4h-5.1zM6.2 5.1l9.7 13.8h2L8.2 5.1z"/><path d="M18.3 3.8h1.9l-6.5 7.4-1-1.4zM10.5 12.8l1 1.4-5.8 6H3.8z"/></svg></a>
         <a class="icono pronto" data-red="behance" role="link" aria-disabled="true" tabindex="0" aria-label="Behance (próximamente)" data-dato="Behance · próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="11.6" y="16.6" text-anchor="middle" font-family="Jost,Arial,sans-serif" font-weight="700" font-size="12.5" letter-spacing="-.3">Be</text><rect x="13.1" y="6.9" width="4.4" height="1.3" rx=".3"/></svg></a>
-      </dd>
-    </dl>
+    </div>
     <div class="pie mono"><span>© Javi Picea</span><span>Fin del número</span></div>
   </div>
 </footer>
@@ -1065,7 +1075,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   const ic=[...dd.querySelectorAll(".icono")],N=ic.length,quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DUR=3200,VUELTAS=1.6;let t0=0,hecho=false;
   function coloca(p){
-    const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h/2,a=Math.min(w/2-30,150),b=a*.36;
+    const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h/2,a=Math.max(120,Math.min(w/2-36,h*.95,320)),b=a*.4;dd.style.setProperty("--hoyo",Math.round(a*1.55)+"px");dd.style.setProperty("--tam",Math.round(Math.max(38,Math.min(58,a*.17)))+"px");
     const e=1-Math.pow(1-p,3),gira=(1-e)*VUELTAS*6.2832,r=1+1.1*(1-e);
     ic.forEach((el,i)=>{
       const th=Math.PI/2+i*6.2832/N-gira, x=cx+a*r*Math.cos(th), y=cy+b*r*Math.sin(th), z=Math.sin(th);
