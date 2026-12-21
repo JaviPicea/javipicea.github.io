@@ -430,6 +430,12 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 .colofon .estrellas-col{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .colofon .iconos .icono{box-shadow:0 0 0 4px rgba(0,0,0,.6)!important}
 .colofon .pie{border-top-color:rgba(239,232,218,.2)!important}
+/* Colofón: los títulos se colorean al pasar el ratón, con la paleta que parte del verde picea */
+.colofon h2,.colofon dt{transition:color .3s}
+.colofon h2:hover{color:#A2C8A9}
+.colofon dl:not(.creditos) dt:nth-of-type(1){--tc:#13A89E}.colofon dl:not(.creditos) dt:nth-of-type(2){--tc:#E86A8C}
+.colofon .creditos dt:nth-of-type(1){--tc:#FB3A0E}.colofon .creditos dt:nth-of-type(2){--tc:#A2C8A9}.colofon .creditos dt:nth-of-type(3){--tc:#13A89E}
+.colofon dt:hover,.colofon dt:has(+dd:hover){color:var(--tc)}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
