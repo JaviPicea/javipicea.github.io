@@ -417,6 +417,19 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 .colofon .hoyo{width:var(--hoyo,190px)!important;height:calc(var(--hoyo,190px)*.625)!important}
 .colofon .creditos dd{max-width:22em}
 @media (max-width:760px){.colofon .iconos{min-height:280px}}
+/* Agujero negro tipo Gargantúa: disco de acreción y su imagen curvada por la gravedad */
+.hoyo .h-halo{animation:h-respira 5s ease-in-out infinite alternate;transform-origin:center}
+.hoyo .h-anillo{animation:h-titila 3.2s ease-in-out infinite alternate}
+@keyframes h-respira{from{opacity:.75;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+@keyframes h-titila{from{opacity:.86}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hoyo .h-halo,.hoyo .h-anillo{animation:none}}
+/* Colofón negro, como la portada, con estrellas que tiritan */
+.colofon{background:#000!important;position:relative;overflow:hidden}
+.colofon .franja{--fondo:#000!important}
+.colofon .pliego{position:relative;z-index:1}
+.colofon .estrellas-col{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.colofon .iconos .icono{box-shadow:0 0 0 4px rgba(0,0,0,.6)!important}
+.colofon .pie{border-top-color:rgba(239,232,218,.2)!important}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -624,6 +637,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 </main>
 
 <footer class="colofon" id="colofon">
+  <canvas class="estrellas-col" id="estrellas-col" aria-hidden="true"></canvas>
   <div class="pliego">
     <div class="franja">
       <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta-carmin.png?v=2" x="27" y="11" width="18" height="18"/></svg></i><span>Colofón <b>07</b></span>
@@ -639,8 +653,8 @@ sup.marca.llamada svg{width:.5em;height:.5em}
       <dt>Edición</dt><dd>Diciembre de 2026</dd>
     </dl>
     <div class="iconos" id="orbita-redes" aria-label="Redes sociales">
-        <svg class="hoyo hoyo-atras" viewBox="-80 -50 160 100" aria-hidden="true"><defs><radialGradient id="h-luz"><stop offset=".42" stop-color="#EFE8DA" stop-opacity=".3"/><stop offset="1" stop-color="#EFE8DA" stop-opacity="0"/></radialGradient></defs><circle r="40" fill="url(#h-luz)"/><circle r="19.5" fill="none" stroke="#EFE8DA" stroke-opacity=".55" stroke-width=".8"/></svg>
-        <svg class="hoyo hoyo-delante" viewBox="-80 -50 160 100" aria-hidden="true"><circle r="18" fill="#000"/></svg>
+        <svg class="hoyo hoyo-atras" viewBox="-80 -50 160 100" aria-hidden="true"><defs><radialGradient id="h-luz"><stop offset=".3" stop-color="#FFB86B" stop-opacity=".0"/><stop offset=".42" stop-color="#FFB86B" stop-opacity=".32"/><stop offset=".7" stop-color="#D9531C" stop-opacity=".1"/><stop offset="1" stop-color="#990033" stop-opacity="0"/></radialGradient><linearGradient id="h-disco" x1="-74" x2="74" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#990033" stop-opacity="0"/><stop offset=".18" stop-color="#D9531C" stop-opacity=".85"/><stop offset=".36" stop-color="#FFF4DE"/><stop offset=".52" stop-color="#FFD9A0"/><stop offset=".78" stop-color="#F07A2E" stop-opacity=".9"/><stop offset="1" stop-color="#990033" stop-opacity="0"/></linearGradient><linearGradient id="h-arco" x1="0" y1="-30" x2="0" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF1D6"/><stop offset=".45" stop-color="#F49A4A"/><stop offset=".55" stop-color="#E06A2A" stop-opacity=".7"/><stop offset="1" stop-color="#FFD9A0" stop-opacity=".85"/></linearGradient><linearGradient id="h-nucleo" x1="-70" x2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6E4" stop-opacity="0"/><stop offset=".22" stop-color="#FFE2B0" stop-opacity=".9"/><stop offset=".38" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FFF1D6" stop-opacity=".95"/><stop offset=".85" stop-color="#FFC98A" stop-opacity=".7"/><stop offset="1" stop-color="#FFF6E4" stop-opacity="0"/></linearGradient><filter id="h-difuso" filterUnits="userSpaceOnUse" x="-90" y="-55" width="180" height="110"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="h-suave" filterUnits="userSpaceOnUse" x="-90" y="-55" width="180" height="110"><feGaussianBlur stdDeviation=".7"/></filter></defs><circle class="h-halo" r="48" fill="url(#h-luz)"/><g class="h-anillo"><circle r="24" fill="none" stroke="url(#h-arco)" stroke-width="8" stroke-opacity=".85" filter="url(#h-difuso)"/><circle r="21" fill="none" stroke="url(#h-arco)" stroke-width="3" filter="url(#h-suave)"/><ellipse rx="72" ry="9" fill="none" stroke="url(#h-disco)" stroke-width="11" filter="url(#h-difuso)"/><ellipse rx="70" ry="8.5" fill="none" stroke="url(#h-disco)" stroke-width="4" filter="url(#h-suave)"/></g></svg>
+        <svg class="hoyo hoyo-delante" viewBox="-80 -50 160 100" aria-hidden="true"><circle r="18" fill="#000"/><circle r="18.7" fill="none" stroke="#FFF1D6" stroke-opacity=".85" stroke-width=".5"/><g class="h-anillo"><path d="M-72 0A72 9 0 0 0 72 0" fill="none" stroke="url(#h-disco)" stroke-width="11" filter="url(#h-difuso)"/><path d="M-70 0A70 8.5 0 0 0 70 0" fill="none" stroke="url(#h-disco)" stroke-width="4" filter="url(#h-suave)"/><path d="M-69 0A69 8.3 0 0 0 69 0" fill="none" stroke="url(#h-nucleo)" stroke-width=".9"/></g></svg>
         <a class="icono" href="https://wa.me/34633797979?text=Hola%20Javi%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-dato="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.7 21.4l4.8-1.3A9.3 9.3 0 1 0 12 2.6zM8.6 7.3c.3-.4.6-.4.9-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.9-.2 1.7-.3.8-1.7 1.5-2.3 1.5-.6.1-1.3.2-4.1-1-2.6-1.1-4.2-3.6-4.3-3.8-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-2 1-2.3z"/></svg></a>
         <a class="icono pronto" data-red="instagram" role="link" aria-disabled="true" tabindex="0" aria-label="Instagram (próximamente)" data-dato="Instagram · próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2.5h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zM7.6 4.3a3.3 3.3 0 0 0-3.3 3.3v8.8a3.3 3.3 0 0 0 3.3 3.3h8.8a3.3 3.3 0 0 0 3.3-3.3V7.6a3.3 3.3 0 0 0-3.3-3.3zM12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 1 0 0-9.2zm0 1.7a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 1 1 0-5.8z"/><circle cx="17.4" cy="6.6" r="1.15"/></svg></a>
         <a class="icono pronto" data-red="youtube" role="link" aria-disabled="true" tabindex="0" aria-label="YouTube (próximamente)" data-dato="YouTube · próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 5.5h12a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4zM10 9v6l5.2-3z"/></svg></a>
@@ -1087,6 +1101,31 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   coloca(quieto?1:0);
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();quieto?coloca(1):requestAnimationFrame(paso)}},{threshold:.5}).observe(dd);
   addEventListener("resize",()=>{if(hecho||quieto)coloca(1)});
+})();
+
+/* Estrellas del colofón: tiritan como las de la portada, solo mientras se ven */
+(function(){
+  const cv=document.getElementById("estrellas-col");if(!cv)return;
+  const ctx=cv.getContext("2d"),caja=cv.parentElement,quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,est=[],vivo=false,raf=0;
+  const tonos=["#fff","#fff","#fff","#d6e8ff","#ffecd6"];
+  function siembra(){const d=Math.min(devicePixelRatio||1,2),r=caja.getBoundingClientRect();
+    if(Math.abs(r.width-W)<2&&Math.abs(r.height-H)<40&&est.length)return;
+    W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
+    const n=Math.round(W*H/9000);est=[];
+    for(let i=0;i<n;i++)est.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()**2.4*1.3+.45,b:.4+Math.random()*.55,
+      v:.5+Math.random()*2,f:Math.random()*6.28,p:.4+Math.random()*.6,c:tonos[Math.random()*tonos.length|0]});}
+  function pinta(t){ctx.clearRect(0,0,W,H);t/=1000;
+    for(const s of est){const w=.5+.5*Math.sin(t*s.v+s.f);ctx.globalAlpha=Math.min(1,s.b*(1-s.p+s.p*w*1.4));
+      ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill()}
+    ctx.globalAlpha=1;if(vivo&&!quieto)raf=requestAnimationFrame(pinta)}
+  function arranca(){if(vivo)return;vivo=true;siembra();raf=requestAnimationFrame(pinta)}
+  function para(){vivo=false;cancelAnimationFrame(raf)}
+  let visible=false;const decide=()=>{visible&&!document.hidden?arranca():para()};
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;decide()}).observe(caja);
+  document.addEventListener("visibilitychange",decide);
+  addEventListener("resize",()=>{siembra();if(!vivo)pinta(performance.now())});
+  siembra();pinta(0);
 })();
 </script>
 </body>
