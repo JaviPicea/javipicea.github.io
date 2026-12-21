@@ -438,7 +438,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 .colofon .creditos dt:nth-of-type(1){--tc:#FB3A0E}.colofon .creditos dt:nth-of-type(2){--tc:#A2C8A9}.colofon .creditos dt:nth-of-type(3){--tc:#13A89E}.colofon .creditos dt:nth-of-type(4){--tc:#E86A8C}
 .colofon dt:hover,.colofon dt:has(+dd:hover){color:var(--tc)}
 /* Agujero negro: visualización de la NASA (Goddard / J. Schnittman) en vídeo, fundida con el negro */
-.colofon .hoyo-video{position:absolute;left:50%;top:50%;width:var(--hoyo,320px);height:auto;transform:translate(-50%,-52%);z-index:1;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);animation:h-brillo 6s ease-in-out infinite alternate}
+.colofon .hoyo-video{position:absolute;left:50%;top:50%;width:var(--hoyo,320px);height:auto;transform:translate(-50%,-52%);z-index:2;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);animation:h-brillo 6s ease-in-out infinite alternate}
 .colofon .hoyo-luz{position:absolute;left:50%;top:50%;width:calc(var(--hoyo,320px)*.9);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,140,60,.22),rgba(217,83,28,.08) 45%,transparent 70%);z-index:0;pointer-events:none;animation:h-respira 5s ease-in-out infinite alternate}
 @keyframes h-brillo{from{filter:brightness(.92) saturate(1)}to{filter:brightness(1.12) saturate(1.08)}}
 @keyframes h-respira{from{opacity:.7;transform:translate(-50%,-50%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
@@ -1101,7 +1101,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
 (function(){
   const dd=document.getElementById("orbita-redes");if(!dd)return;
   const ic=[...dd.querySelectorAll(".icono")],N=ic.length,quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const DUR=3200,VUELTAS=1.6;let t0=0,hecho=false;
+  const DUR=4200,VUELTAS=2.2;let t0=0,hecho=false;
   function coloca(p){
     const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h/2,a=Math.max(120,Math.min(w/2-36,h*.95,320)),b=a*.4;dd.style.setProperty("--hoyo",Math.round(a*2.75)+"px");dd.style.setProperty("--tam",Math.round(Math.max(32,Math.min(46,a*.135)))+"px");
     const e=1-Math.pow(1-p,3),gira=(1-e)*VUELTAS*6.2832,r=1+1.1*(1-e);
