@@ -1103,7 +1103,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   const ic=[...dd.querySelectorAll(".icono")],N=ic.length,quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DUR=3200,VUELTAS=1.6;let t0=0,hecho=false;
   function coloca(p){
-    const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h/2,a=Math.max(120,Math.min(w/2-36,h*.95,320)),b=a*.4;dd.style.setProperty("--hoyo",Math.round(a*1.9)+"px");dd.style.setProperty("--tam",Math.round(Math.max(32,Math.min(46,a*.135)))+"px");
+    const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h/2,a=Math.max(120,Math.min(w/2-36,h*.95,320)),b=a*.4;dd.style.setProperty("--hoyo",Math.round(a*2.25)+"px");dd.style.setProperty("--tam",Math.round(Math.max(32,Math.min(46,a*.135)))+"px");
     const e=1-Math.pow(1-p,3),gira=(1-e)*VUELTAS*6.2832,r=1+1.1*(1-e);
     ic.forEach((el,i)=>{
       const th=Math.PI/2+i*6.2832/N-gira, x=cx+a*r*Math.cos(th), y=cy+b*r*Math.sin(th), z=Math.sin(th);
