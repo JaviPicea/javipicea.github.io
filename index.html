@@ -6,7 +6,7 @@
 <title>Javi Picea · Maquetación e ilustración de revistas electrónicas</title>
 <meta name="claude:search" content="Portafolio web de un maquetador e ilustrador de revistas electrónicas. La portada es una página negra con letras de trazo fino y un planeta, cuya esquina se dobla para revelar una nebulosa. Dentro hay un estante de revistas que se hojean con efecto de pasar página, una galería de ilustraciones del boceto al final, servicios y colofón. Tipo flipbook o visor de revistas al estilo Issuu.">
 <meta name="description" content="Portafolio de Javi Picea: maquetación e ilustración de revistas electrónicas. Hojeá las revistas página a página.">
-<link rel="icon" href="planeta.png">
+<link rel="icon" href="planeta-carmin.png">
 <meta property="og:title" content="Javi Picea · Revistas e ilustración">
 <meta property="og:description" content="Maquetación e ilustración de revistas electrónicas.">
 <meta property="og:image" content="revistas/defensoras-defensoras-de-la-diversidad/portada.jpg">
@@ -25,7 +25,7 @@
 
 :root{
   --papel:#efe9dd; --papel2:#e6dfd0; --tinta:#1c1420; --violeta:#4a1d6e; --morado:#7b3fa6;
-  --bermellon:#d9531c; --gris:#6d6470; --linea:rgba(28,20,32,.22);
+  --bermellon:#990033; --gris:#6d6470; --linea:rgba(28,20,32,.22);
   --mono:"Plex",ui-monospace,Menlo,monospace; --serif:"Serif4",Georgia,serif; --display:"Jost","Futura","Century Gothic",sans-serif;
 }
 *{box-sizing:border-box}
@@ -53,7 +53,7 @@ img{display:block;max-width:100%}
 .nombre .p{color:var(--violeta)}
 .bajada{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,4vw,64px);padding:34px 0 46px}
 .lema{font-style:italic;font-size:clamp(24px,3.1vw,40px);line-height:1.12;margin:0;max-width:16ch}
-.lema b{font-style:normal;font-weight:600;background:linear-gradient(transparent 62%,rgba(240,74,38,.35) 62%)}
+.lema b{font-style:normal;font-weight:600;background:linear-gradient(transparent 62%,rgba(153,0,51,.35) 62%)}
 .sumario{border-left:1.5px solid var(--tinta);padding-left:clamp(14px,2vw,28px)}
 .sumario h2{margin:0 0 8px;font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 .sumario ol{list-style:none;margin:0;padding:0}
@@ -209,13 +209,13 @@ sup.llamada{line-height:0}
 .lector header,.lector footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,3vw,32px)}
 .lector header h2{margin:0;font-weight:400;font-style:italic;font-size:clamp(16px,2vw,21px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn{all:unset;cursor:pointer;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border:1px solid #5a4e60;border-radius:2px;white-space:nowrap}
-.btn:hover,.btn:focus-visible{border-color:var(--bermellon);color:#fff;background:rgba(240,74,38,.15)}
+.btn:hover,.btn:focus-visible{border-color:var(--bermellon);color:#fff;background:rgba(153,0,51,.15)}
 .btn[disabled]{opacity:.3;pointer-events:none}
 .escenario{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 clamp(8px,3vw,40px)}
 .hoja{background:#fff;overflow:hidden;position:relative}
 .hoja img{width:100%;height:100%;display:block;object-fit:fill;user-select:none;pointer-events:none}
 .enlace{position:absolute;z-index:2;display:block;border-radius:2px;cursor:pointer;transition:background .2s,box-shadow .2s}
-.enlace:hover,.enlace:focus-visible{background:rgba(240,74,38,.16);box-shadow:0 0 0 1.5px rgba(240,74,38,.75);outline:none}
+.enlace:hover,.enlace:focus-visible{background:rgba(153,0,51,.16);box-shadow:0 0 0 1.5px rgba(153,0,51,.75);outline:none}
 .escenario .libro-flip{margin:0 auto;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
 .contador{font-family:var(--mono);font-size:13px;letter-spacing:.08em}
 .cargando{position:absolute;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#b9aebd}
@@ -402,8 +402,14 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 .colofon .hoyo{position:absolute;left:50%;top:50%;width:190px;height:119px;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
 .colofon .iconos .icono{background:var(--crema);color:var(--picea-oscuro);border:0;box-shadow:0 0 0 4px rgba(33,63,33,.55)}
 .colofon .iconos .icono svg{fill:currentColor;stroke:none;width:22px;height:22px}
-.colofon .iconos .icono:hover,.colofon .iconos .icono:focus-visible{background:var(--bermellon);color:var(--crema);z-index:10!important}
+.colofon .iconos .icono:hover,.colofon .iconos .icono:focus-visible{background:#990033;color:var(--crema);z-index:10!important}
 .hoyo-atras{z-index:1}.hoyo-delante{z-index:3}
+/* Carmín (#990033, el rojo de las chapetas de la camisa del autorretrato) */
+.franja b,.folio,.ficha .n,.servicios .sn,.metodo li i,.pasar b{color:var(--bermellon)!important}
+.colofon,.lector{--bermellon:#e86a8c}   /* carmín claro sobre fondos oscuros */
+.retrato .o-verde,.retrato .o-azul{display:none}
+.colofon .iconos .icono{width:38px;height:38px}
+.colofon .iconos .icono svg{width:19px!important;height:19px!important}
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -439,7 +445,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
     <canvas class="estrellas" id="estrellas" aria-hidden="true"></canvas>
     <svg class="letras" viewBox="40 40 900 425" role="img" aria-label="Portfolio">
       <defs><clipPath id="disco"><circle cx="379.5" cy="272" r="73"/></clipPath><radialGradient id="esfera" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs>
-      <g class="planeta" clip-path="url(#disco)"><image class="superficie" href="planeta-textura.jpg" x="306.5" y="199" width="584" height="146" preserveAspectRatio="none"/><circle cx="379.5" cy="272" r="73" fill="url(#esfera)"/></g>
+      <g class="planeta" clip-path="url(#disco)"><image class="superficie" href="planeta-textura-carmin.jpg" x="306.5" y="199" width="584" height="146" preserveAspectRatio="none"/><circle cx="379.5" cy="272" r="73" fill="url(#esfera)"/></g>
       <g class="trazos" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
         <path pathLength="1" d="M65 455V68"/>
         <path pathLength="1" d="M65 68H105A38.5 38.5 0 0 1 105 145H65"/>
@@ -475,7 +481,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 
 <header class="pliego cabecera">
   <div class="franja" aria-label="Página 01, presentación">
-    <span>Javi Picea</span><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Presentación <b>01</b></span>
+    <span>Javi Picea</span><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta-carmin.png" x="27" y="11" width="18" height="18"/></svg></i><span>Presentación <b>01</b></span>
   </div>
   <div class="bajada">
     <p class="lema"><b>Maquetación e ilustración</b> de revistas electrónicas.</p>
@@ -495,7 +501,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 <main>
   <section class="seccion pliego" id="revistas">
     <div class="franja">
-      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Revistas <b>02</b></span>
+      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta-carmin.png" x="27" y="11" width="18" height="18"/></svg></i><span>Revistas <b>02</b></span>
     </div>
     <div class="cab-seccion">
       <div class="folio">02</div>
@@ -512,7 +518,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 
   <section class="seccion pliego" id="cartas">
     <div class="franja">
-      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Espacios <b>03</b></span>
+      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta-carmin.png" x="27" y="11" width="18" height="18"/></svg></i><span>Espacios <b>03</b></span>
     </div>
     <div class="cab-seccion">
       <div class="folio">03</div>
@@ -527,7 +533,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 
   <section class="seccion pliego" id="ilustracion">
     <div class="franja">
-      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Ilustración <b>04</b></span>
+      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta-carmin.png" x="27" y="11" width="18" height="18"/></svg></i><span>Ilustración <b>04</b></span>
     </div>
     <div class="cab-seccion">
       <div class="folio">04</div>
@@ -541,7 +547,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
   </section>
   <section class="seccion pliego" id="sobre-mi">
     <div class="franja">
-      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Sobre mí <b>05</b></span>
+      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta-carmin.png" x="27" y="11" width="18" height="18"/></svg></i><span>Sobre mí <b>05</b></span>
     </div>
     <div class="cab-seccion cab-corta">
       <div class="folio">05</div>
@@ -590,7 +596,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 
   <section class="seccion pliego" id="servicios">
     <div class="franja">
-      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Servicios <b>06</b></span>
+      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta-carmin.png" x="27" y="11" width="18" height="18"/></svg></i><span>Servicios <b>06</b></span>
     </div>
     <div class="cab-seccion">
       <div class="folio">06</div>
@@ -613,7 +619,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 <footer class="colofon" id="colofon">
   <div class="pliego">
     <div class="franja">
-      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta.png" x="27" y="11" width="18" height="18"/></svg></i><span>Colofón <b>07</b></span>
+      <a class="a-menu" href="#menu">‹ Menú</a><i class="eje"><svg class="orbita" viewBox="0 0 72 40" aria-hidden="true"><circle class="hueco" cx="36" cy="20" r="13"/><circle class="anillo" cx="36" cy="20" r="17"/><image href="planeta-carmin.png" x="27" y="11" width="18" height="18"/></svg></i><span>Colofón <b>07</b></span>
     </div>
     <h2>Colofón</h2>
     <dl>
@@ -624,7 +630,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
       <dd class="iconos" id="orbita-redes">
         <svg class="hoyo hoyo-atras" viewBox="-80 -50 160 100" aria-hidden="true"><defs><radialGradient id="h-luz"><stop offset=".42" stop-color="#EFE8DA" stop-opacity=".3"/><stop offset="1" stop-color="#EFE8DA" stop-opacity="0"/></radialGradient></defs><circle r="40" fill="url(#h-luz)"/><circle r="19.5" fill="none" stroke="#EFE8DA" stroke-opacity=".55" stroke-width=".8"/></svg>
         <svg class="hoyo hoyo-delante" viewBox="-80 -50 160 100" aria-hidden="true"><circle r="18" fill="#000"/></svg>
-        <a class="icono" href="https://wa.me/34633797979?text=Hola%20Javi%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al +34 633 79 79 79" data-dato="WhatsApp · +34 633 79 79 79"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.7 21.4l4.8-1.3A9.3 9.3 0 1 0 12 2.6zM8.6 7.3c.3-.4.6-.4.9-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.9-.2 1.7-.3.8-1.7 1.5-2.3 1.5-.6.1-1.3.2-4.1-1-2.6-1.1-4.2-3.6-4.3-3.8-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-2 1-2.3z"/></svg></a>
+        <a class="icono" href="https://wa.me/34633797979?text=Hola%20Javi%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-dato="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.7 21.4l4.8-1.3A9.3 9.3 0 1 0 12 2.6zM8.6 7.3c.3-.4.6-.4.9-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.9-.2 1.7-.3.8-1.7 1.5-2.3 1.5-.6.1-1.3.2-4.1-1-2.6-1.1-4.2-3.6-4.3-3.8-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-2 1-2.3z"/></svg></a>
         <a class="icono pronto" data-red="instagram" role="link" aria-disabled="true" tabindex="0" aria-label="Instagram (próximamente)" data-dato="Instagram · próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2.5h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zM7.6 4.3a3.3 3.3 0 0 0-3.3 3.3v8.8a3.3 3.3 0 0 0 3.3 3.3h8.8a3.3 3.3 0 0 0 3.3-3.3V7.6a3.3 3.3 0 0 0-3.3-3.3zM12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 1 0 0-9.2zm0 1.7a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 1 1 0-5.8z"/><circle cx="17.4" cy="6.6" r="1.15"/></svg></a>
         <a class="icono pronto" data-red="youtube" role="link" aria-disabled="true" tabindex="0" aria-label="YouTube (próximamente)" data-dato="YouTube · próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 5.5h12a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4zM10 9v6l5.2-3z"/></svg></a>
         <a class="icono pronto" data-red="x" role="link" aria-disabled="true" tabindex="0" aria-label="X (próximamente)" data-dato="X · próximamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3.6 3.8h5.1l11.7 16.4h-5.1zM6.2 5.1l9.7 13.8h2L8.2 5.1z"/><path d="M18.3 3.8h1.9l-6.5 7.4-1-1.4zM10.5 12.8l1 1.4-5.8 6H3.8z"/></svg></a>
@@ -1064,7 +1070,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
     ic.forEach((el,i)=>{
       const th=Math.PI/2+i*6.2832/N-gira, x=cx+a*r*Math.cos(th), y=cy+b*r*Math.sin(th), z=Math.sin(th);
       const sc=(.74+.26*(z+1)/2)*(.6+.4*e), op=Math.min(1,p*3);
-      el.style.transform="translate("+(x-22).toFixed(1)+"px,"+(y-22).toFixed(1)+"px) scale("+sc.toFixed(3)+")";
+      const m=el.offsetWidth/2;el.style.transform="translate("+(x-m).toFixed(1)+"px,"+(y-m).toFixed(1)+"px) scale("+sc.toFixed(3)+")";
       el.style.opacity=op;el.style.zIndex=z>0?4:0;
     })}
   function paso(t){if(!t0)t0=t;const p=Math.min(1,(t-t0)/DUR);coloca(p);if(p<1)requestAnimationFrame(paso);else hecho=true}
