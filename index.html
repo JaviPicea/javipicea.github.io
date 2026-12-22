@@ -458,6 +458,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
 /* Colofón: títulos en carmín luminoso (el carmín de las chapetas con más luz para el fondo negro) */
 .colofon dt{color:#E3004F!important;font-size:12.5px!important;font-weight:400!important}.colofon dt:hover,.colofon dt:has(+dd:hover){color:var(--tc)!important}
 .colofon dd{color:rgba(239,232,218,.78)!important}  /* datos del colofón en crema suave, en todas las pantallas */
+.colofon .iconos .estelas{position:absolute;top:0;left:-80px;width:calc(100% + 160px);height:100%;pointer-events:none;z-index:3}  /* estela de gas de los iconos al girar */
 /* Safari: una portada alargada (1:2) no debe ensanchar la columna */
 .revista,.libro{min-width:0}
 /* el colofón ocupa toda la página y sus rótulos van en la letra de la portada */
@@ -683,6 +684,7 @@ sup.marca.llamada svg{width:.5em;height:.5em}
       <dt>Agujero negro</dt><dd>Visualización: <a href="https://svs.gsfc.nasa.gov/13326/" target="_blank" rel="noopener">NASA’s Goddard Space Flight Center / Jeremy Schnittman</a></dd>
     </dl>
     <div class="iconos" id="orbita-redes" aria-label="Redes sociales">
+      <canvas class="estelas" aria-hidden="true"></canvas>
         <div class="hoyo-luz" aria-hidden="true"></div><video class="hoyo-video" muted loop playsinline preload="none" poster="video/agujero-negro.jpg" aria-hidden="true" data-src="video/agujero-negro.mp4"></video>
         
         <a class="icono" href="https://wa.me/34633797979?text=Hola%20Javi%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-dato="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.7 21.4l4.8-1.3A9.3 9.3 0 1 0 12 2.6zM8.6 7.3c.3-.4.6-.4.9-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.9-.2 1.7-.3.8-1.7 1.5-2.3 1.5-.6.1-1.3.2-4.1-1-2.6-1.1-4.2-3.6-4.3-3.8-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-2 1-2.3z"/></svg></a>
@@ -1119,7 +1121,22 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
 (function(){
   const dd=document.getElementById("orbita-redes");if(!dd)return;
   const ic=[...dd.querySelectorAll(".icono")],N=ic.length,quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const DUR=4200,VUELTAS=2.2;let t0=0,hecho=false,giro=Math.floor(Math.random()*5),animando=false;
+  const DUR=3000,VUELTAS=2.2;let t0=0,hecho=false,giro=Math.floor(Math.random()*5),animando=false;
+  const cv=dd.querySelector(".estelas"),cx2=cv&&cv.getContext("2d"),ras=ic.map(()=>[]);let apaga=0;
+  // estela de gas: cada icono deja humo caliente que se va apagando, como el disco de acreción
+  const humo=document.createElement("canvas");humo.width=humo.height=64;{const g0=humo.getContext("2d"),g=g0.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,"rgba(255,170,90,1)");g.addColorStop(.35,"rgba(235,80,20,.8)");g.addColorStop(1,"rgba(150,20,5,0)");g0.fillStyle=g;g0.fillRect(0,0,64,64)}
+  let gas=[];
+  function estelas(k){if(!cx2)return;const d=Math.min(devicePixelRatio||1,2),w=dd.clientWidth+160,h=dd.clientHeight;
+    if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}cx2.setTransform(d,0,0,d,0,0);cx2.clearRect(0,0,w,h);
+    const fuerza=1-k;
+    if(fuerza>0)ras.forEach((r,i)=>{const q=r[r.length-1],q0=r[r.length-2];if(!q||!q[2]||!q0)return;const R=ic[i].offsetWidth*.5;
+      const pasos=Math.max(1,Math.ceil(Math.hypot(q[0]-q0[0],q[1]-q0[1])/4));
+      for(let n=1;n<=pasos;n++)gas.push({x:q0[0]+(q[0]-q0[0])*n/pasos,y:q0[1]+(q[1]-q0[1])*n/pasos,R,v:1,a:fuerza})});
+    cx2.globalCompositeOperation="lighter";
+    gas=gas.filter(g=>(g.v-=.08)>0);
+    for(const g of gas){cx2.globalAlpha=.045*g.a*g.v;cx2.drawImage(humo,g.x+80-g.R,g.y-g.R,g.R*2,g.R*2)}
+    cx2.globalAlpha=1;cx2.globalCompositeOperation="source-over"}
   function coloca(p){
     const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h*.44,a=Math.max(120,Math.min(w/2-36,h*.95,320)),b=a*.4;dd.style.setProperty("--hoyo",Math.round(a*2.75)+"px");dd.style.setProperty("--tam",Math.round(Math.max(32,Math.min(46,a*.135)))+"px");
     const e=1-Math.pow(1-p,3),gira=(1-e)*VUELTAS*6.2832,r=1+1.1*(1-e);
@@ -1131,6 +1148,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
       const j=(i+giro)%N, th=Math.PI/2+j*6.2832/N-gira, ox=cx+a*r*Math.cos(th), oy=cy+b*r*Math.sin(th), z=Math.sin(th);
       const f=fin[j]||[0,0], x=ox+(cx+f[0]-ox)*k, y=oy+(cy+f[1]-oy)*k;
       const sc0=(.74+.26*(z+1)/2)*(.6+.4*e), sc=sc0+((f[2]||1)-sc0)*k, op=Math.min(1,p*3);
+      if(p<1&&!quieto){const r=ras[i];r.push([x,y,(z>0||k>.35)]);if(r.length>2)r.shift()}
       const m=el.offsetWidth/2;el.style.transform="translate("+(x-m).toFixed(1)+"px,"+(y-m).toFixed(1)+"px) scale("+sc.toFixed(3)+")";
       el.style.opacity=op;el.style.zIndex=(z>0||k>.35)?4:0;
       // mientras orbitan, toman el rojo del disco de acreción; al quedarse quietas vuelven a su crema
@@ -1138,8 +1156,8 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
         el.style.background=mix([176,38,10],[239,232,218]);el.style.color=k<.45?"#EFE8DA":"#213F21";
         el.style.boxShadow="0 0 "+(14*(1-k)).toFixed(1)+"px "+(3*(1-k)).toFixed(1)+"px rgba(200,50,14,"+(.45*(1-k)).toFixed(2)+"),0 0 0 4px rgba(0,0,0,.6)"}
       else{el.style.background="";el.style.color="";el.style.boxShadow=""}
-    })}
-  function paso(t){if(!t0)t0=t;const p=Math.min(1,(t-t0)/DUR);coloca(p);if(p<1)requestAnimationFrame(paso);else{hecho=true;animando=false}}
+    });if(!quieto)estelas(k)}
+  function paso(t){if(!t0)t0=t;const p=Math.min(1,(t-t0)/DUR);coloca(p);if(p<1)requestAnimationFrame(paso);else{hecho=true;animando=false;ras.forEach(r=>r.length=0);gas=[];if(cx2)cx2.clearRect(0,0,cv.width,cv.height)}}
   // cada vez que el colofón vuelve a verse, giran de nuevo y cada red cae en otro sitio
   function gira(){if(animando)return;animando=true;hecho=false;t0=0;giro=(giro+1+Math.floor(Math.random()*(N-1)))%N;requestAnimationFrame(paso)}
   coloca(quieto?1:0);
