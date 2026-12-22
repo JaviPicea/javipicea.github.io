@@ -1125,7 +1125,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
   const cv=dd.querySelector(".estelas"),cx2=cv&&cv.getContext("2d"),ras=ic.map(()=>[]);let apaga=0;
   // estela de gas: cada icono deja humo caliente que se va apagando, como el disco de acreción
   const humo=document.createElement("canvas");humo.width=humo.height=64;{const g0=humo.getContext("2d"),g=g0.createRadialGradient(32,32,0,32,32,32);
-    g.addColorStop(0,"rgba(255,170,90,1)");g.addColorStop(.35,"rgba(235,80,20,.8)");g.addColorStop(1,"rgba(150,20,5,0)");g0.fillStyle=g;g0.fillRect(0,0,64,64)}
+    g.addColorStop(0,"rgba(240,55,25,1)");g.addColorStop(.4,"rgba(200,20,8,.9)");g.addColorStop(1,"rgba(120,4,2,0)");g0.fillStyle=g;g0.fillRect(0,0,64,64)}
   let gas=[];
   function estelas(k){if(!cx2)return;const d=Math.min(devicePixelRatio||1,2),w=dd.clientWidth+160,h=dd.clientHeight;
     if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}cx2.setTransform(d,0,0,d,0,0);cx2.clearRect(0,0,w,h);
@@ -1135,19 +1135,19 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
       for(let n=1;n<=pasos;n++)gas.push({x:q0[0]+(q[0]-q0[0])*n/pasos,y:q0[1]+(q[1]-q0[1])*n/pasos,R,v:1,a:fuerza})});
     cx2.globalCompositeOperation="lighter";
     gas=gas.filter(g=>(g.v-=.08)>0);
-    for(const g of gas){cx2.globalAlpha=.045*g.a*g.v;cx2.drawImage(humo,g.x+80-g.R,g.y-g.R,g.R*2,g.R*2)}
+    for(const g of gas){cx2.globalAlpha=.08*g.a*g.v;cx2.drawImage(humo,g.x+80-g.R,g.y-g.R,g.R*2,g.R*2)}
     cx2.globalAlpha=1;cx2.globalCompositeOperation="source-over"}
   function coloca(p){
     const w=dd.clientWidth,h=dd.clientHeight,cx=w/2,cy=h*.44,a=Math.max(120,Math.min(w/2-36,h*.95,320)),b=a*.4;dd.style.setProperty("--hoyo",Math.round(a*2.75)+"px");dd.style.setProperty("--tam",Math.round(Math.max(32,Math.min(46,a*.135)))+"px");
-    const e=1-Math.pow(1-p,3),gira=(1-e)*VUELTAS*6.2832,r=1+1.1*(1-e);
+    const e=1-Math.pow(1-p,3),q=Math.min(1,p/.8),gira=VUELTAS*6.2832*(1-q*q),r=1+.9*Math.pow(1-q,1.5),ocy=cy+a*.06,ra=a*1.05,rb=a*.16;  // caen desde lejos hacia el disco, cada vez más rápido, como atraídas por la gravedad; órbita apenas por debajo de la línea del disco
     // destino final: WhatsApp delante, abajo; las demás a los costados del agujero
     const tamF=Math.max(32,Math.min(46,a*.135)),abajo=Math.min(a*.7,h*.5-tamF*.75-8);
     const fin=[[0,abajo,1.25],[-a*1.06,a*.2,1],[-a*.71,-a*.3,.8],[a*.71,-a*.3,.8],[a*1.06,a*.2,1]];  // [x, y, tamaño]: arriba, pegadas al arco y más pequeñas; WhatsApp más abajo y más grande, por perspectiva
     const k=p<.72?0:(q=>q*q*(3-2*q))((p-.72)/.28);   // de la órbita a su sitio, suave
     ic.forEach((el,i)=>{
-      const j=(i+giro)%N, th=Math.PI/2+j*6.2832/N-gira, ox=cx+a*r*Math.cos(th), oy=cy+b*r*Math.sin(th), z=Math.sin(th);
+      const j=(i+giro)%N, th=Math.PI/2+j*6.2832/N-gira, ox=cx+ra*r*Math.cos(th), oy=ocy+rb*r*Math.sin(th), z=Math.sin(th);
       const f=fin[j]||[0,0], x=ox+(cx+f[0]-ox)*k, y=oy+(cy+f[1]-oy)*k;
-      const sc0=(.74+.26*(z+1)/2)*(.6+.4*e), sc=sc0+((f[2]||1)-sc0)*k, op=Math.min(1,p*3);
+      const sc0=(.74+.26*(z+1)/2)*(.55+.45*q), sc=sc0+((f[2]||1)-sc0)*k, op=Math.min(1,p*3);
       if(p<1&&!quieto){const r=ras[i];r.push([x,y,(z>0||k>.35)]);if(r.length>2)r.shift()}
       const m=el.offsetWidth/2;el.style.transform="translate("+(x-m).toFixed(1)+"px,"+(y-m).toFixed(1)+"px) scale("+sc.toFixed(3)+")";
       el.style.opacity=op;el.style.zIndex=(z>0||k>.35)?4:0;
@@ -1159,7 +1159,7 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
     });if(!quieto)estelas(k)}
   function paso(t){if(!t0)t0=t;const p=Math.min(1,(t-t0)/DUR);coloca(p);if(p<1)requestAnimationFrame(paso);else{hecho=true;animando=false;ras.forEach(r=>r.length=0);gas=[];if(cx2)cx2.clearRect(0,0,cv.width,cv.height)}}
   // cada vez que el colofón vuelve a verse, giran de nuevo y cada red cae en otro sitio
-  function gira(){if(animando)return;animando=true;hecho=false;t0=0;giro=(giro+1+Math.floor(Math.random()*(N-1)))%N;requestAnimationFrame(paso)}
+  function gira(){if(animando)return;animando=true;hecho=false;t0=0;giro=(giro+1+Math.floor(Math.random()*(N-1)))%N;ras.forEach(r=>r.length=0);gas=[];requestAnimationFrame(paso)}
   coloca(quieto?1:0);
   new IntersectionObserver(es=>{if(es[0].isIntersecting){quieto?coloca(1):gira()}},{threshold:.5}).observe(dd);
   addEventListener("resize",()=>{if(hecho||quieto)coloca(1)});
