@@ -1133,6 +1133,11 @@ if(dir)abrir(dir,document.querySelector(`.revista[data-slug="${dir.slug}"]`));
       const sc0=(.74+.26*(z+1)/2)*(.6+.4*e), sc=sc0+((f[2]||1)-sc0)*k, op=Math.min(1,p*3);
       const m=el.offsetWidth/2;el.style.transform="translate("+(x-m).toFixed(1)+"px,"+(y-m).toFixed(1)+"px) scale("+sc.toFixed(3)+")";
       el.style.opacity=op;el.style.zIndex=(z>0||k>.35)?4:0;
+      // mientras orbitan, toman el rojo del disco de acreción; al quedarse quietas vuelven a su crema
+      if(k<1){const mix=(c1,c2)=>"rgb("+c1.map((v,n)=>Math.round(v+(c2[n]-v)*k)).join(",")+")";
+        el.style.background=mix([176,38,10],[239,232,218]);el.style.color=k<.45?"#EFE8DA":"#213F21";
+        el.style.boxShadow="0 0 "+(14*(1-k)).toFixed(1)+"px "+(3*(1-k)).toFixed(1)+"px rgba(200,50,14,"+(.45*(1-k)).toFixed(2)+"),0 0 0 4px rgba(0,0,0,.6)"}
+      else{el.style.background="";el.style.color="";el.style.boxShadow=""}
     })}
   function paso(t){if(!t0)t0=t;const p=Math.min(1,(t-t0)/DUR);coloca(p);if(p<1)requestAnimationFrame(paso);else{hecho=true;animando=false}}
   // cada vez que el colofón vuelve a verse, giran de nuevo y cada red cae en otro sitio
